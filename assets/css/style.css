@@ -530,3 +530,25 @@ html[lang=ru] .hshop span{display:none}
 #watch h2{margin-bottom:18px}
 #watch .tabs{margin-bottom:18px}
 @media(max-width:799px){#watch{padding:44px 0 64px}#watch .kicker{margin-bottom:8px}#watch h2{margin-bottom:12px}#watch .tabs{margin-bottom:14px}}
+
+/* terhon page + research outcome */
+.research-out{margin:36px 0 0;max-width:760px;font-size:16px;line-height:1.7}
+.research-out a,.t-copy a,.t-shot figcaption a{color:var(--acc2);border-bottom:1px solid rgba(224,168,104,.4)}
+.research-out a:hover,.t-copy a:hover,.t-shot figcaption a:hover{color:#fff;border-bottom-color:#fff}
+.t-page .shop-hero{padding-bottom:28px}
+.t-copy{max-width:760px}
+.t-copy p{margin:0 0 18px}
+.t-steps{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:16px}
+.t-steps li{border:1px solid var(--line);background:var(--bg2);padding:20px 22px}
+.t-steps .n{display:block;color:var(--acc);font-size:12px;letter-spacing:.24em;font-weight:600;margin-bottom:8px}
+.t-steps h3{margin-bottom:8px}
+.t-steps p{margin:0;color:#d8d4cf}
+@media(min-width:800px){.t-steps{grid-template-columns:1fr 1fr}.t-steps li:last-child{grid-column:1/-1}}
+.t-shots{display:grid;gap:22px;margin-top:8px}
+@media(min-width:800px){.t-shots{grid-template-columns:1fr 1fr}}
+.t-shot{margin:0}
+.t-shot img{width:100%;height:auto;border:1px solid var(--line);background:#111}
+.t-shot figcaption{margin-top:10px;font-size:13px;color:var(--mut);letter-spacing:.02em;line-height:1.55}
+.t-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.t-note{margin-top:22px;font-size:14px;color:var(--mut)}
+.t-page .cards{margin-top:8px}
