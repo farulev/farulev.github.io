@@ -625,3 +625,28 @@ body.tz-body .top.solid{background:rgba(0,0,0,.62);backdrop-filter:saturate(180%
 .tz-end-links{margin:24px 0 0;font-size:13px;color:rgba(245,245,247,.46);letter-spacing:.01em;line-height:1.8}
 .tz-end-links a{color:rgba(245,245,247,.72);border-bottom:1px solid rgba(255,255,255,.18)}
 .tz-end-links a:hover{color:#fff;border-bottom-color:#fff}
+/* Terhon Zen Apple animations */
+@keyframes tzHeroPop{from{opacity:0;transform:translate3d(0,34px,0) scale(.94)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes tzHeroLeft{from{opacity:0;transform:translate3d(18px,42px,0) rotate(-11deg) scale(.92)}to{opacity:.78;transform:translateY(16px) rotate(-7deg)}}
+@keyframes tzHeroRight{from{opacity:0;transform:translate3d(-18px,42px,0) rotate(11deg) scale(.92)}to{opacity:.78;transform:translateY(16px) rotate(7deg)}}
+@keyframes tzHeroLeftD{from{opacity:0;transform:translate3d(24px,48px,0) rotate(-10deg) scale(.92)}to{opacity:.88;transform:translateY(22px) rotate(-6deg)}}
+@keyframes tzHeroRightD{from{opacity:0;transform:translate3d(-24px,48px,0) rotate(10deg) scale(.92)}to{opacity:.88;transform:translateY(22px) rotate(6deg)}}
+@keyframes tzFadeUp{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.tz-hero-phones{transform:translate3d(0,var(--tz-py,0px),0);will-change:transform}
+.tz-hero-bg img{transform:translate3d(0,var(--tz-by,0px),0) scale(1.18);will-change:transform}
+.tz-hero-phones .tz-p-center{animation:tzHeroPop .95s cubic-bezier(.22,1,.36,1) both}
+.tz-hero-phones .tz-p-l{animation:tzHeroLeft 1.05s cubic-bezier(.22,1,.36,1) .09s both}
+.tz-hero-phones .tz-p-r{animation:tzHeroRight 1.05s cubic-bezier(.22,1,.36,1) .16s both}
+@media(min-width:900px){
+  .tz-hero-phones .tz-p-l{animation-name:tzHeroLeftD}
+  .tz-hero-phones .tz-p-r{animation-name:tzHeroRightD}
+}
+.tz-hero-caption h1{animation:tzFadeUp .85s cubic-bezier(.22,1,.36,1) .14s both}
+.tz-hero-caption .tz-hero-sub{animation:tzFadeUp .85s cubic-bezier(.22,1,.36,1) .22s both}
+.tz-hero-caption .tz-pills-cta{animation:tzFadeUp .85s cubic-bezier(.22,1,.36,1) .3s both}
+html.tz-anim .tz-r{opacity:0;transform:translate3d(0,28px,0) scale(.96);transition:opacity .78s cubic-bezier(.22,1,.36,1) var(--tz-d,0ms),transform .88s cubic-bezier(.22,1,.36,1) var(--tz-d,0ms);will-change:opacity,transform}
+html.tz-anim .tz-r.in{opacity:1;transform:translate3d(0,0,0) scale(1)}
+@media(prefers-reduced-motion:reduce){
+  .tz-hero-phones .tz-p-center,.tz-hero-phones .tz-p-l,.tz-hero-phones .tz-p-r,.tz-hero-caption h1,.tz-hero-caption .tz-hero-sub,.tz-hero-caption .tz-pills-cta{animation:none!important}
+  html.tz-anim .tz-r{opacity:1!important;transform:none!important;transition:none!important}
+}
