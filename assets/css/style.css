@@ -611,6 +611,10 @@ body.tz-body .top.solid{background:rgba(0,0,0,.62);backdrop-filter:saturate(180%
 .tz-poster-vis a:nth-child(2){margin-top:22px}
 .tz-poster-vis a:hover{transform:translateY(-4px)}
 .tz-poster-vis img{width:100%;height:100%;object-fit:cover;display:block}
+.tz-poster-one{grid-template-columns:1fr;justify-items:center}
+.tz-poster-one a{width:min(78vw,340px);border-radius:34px;border:1px solid rgba(255,255,255,.18);box-shadow:0 40px 90px rgba(0,0,0,.8),0 0 80px rgba(224,168,104,.14)}
+.tz-poster-one a:nth-child(1){margin-top:0}
+@media(min-width:900px){.tz-poster-one a{width:min(100%,380px);border-radius:42px}}
 .tz-poster-copy h2{margin:0 0 14px;font-size:clamp(30px,7vw,52px);font-weight:600;letter-spacing:-.04em;line-height:1.06;color:#fff;text-transform:none}
 .tz-poster-copy p{margin:0;font-size:clamp(16px,4vw,20px);line-height:1.5;letter-spacing:-.015em;color:rgba(245,245,247,.76);max-width:460px}
 .tz-bento-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
