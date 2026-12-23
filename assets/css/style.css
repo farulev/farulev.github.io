@@ -654,3 +654,19 @@ html.tz-anim .tz-r.in{opacity:1;transform:translate3d(0,0,0) scale(1)}
   .tz-hero-phones .tz-p-center,.tz-hero-phones .tz-p-l,.tz-hero-phones .tz-p-r,.tz-hero-caption h1,.tz-hero-caption .tz-hero-sub,.tz-hero-caption .tz-pills-cta{animation:none!important}
   html.tz-anim .tz-r{opacity:1!important;transform:none!important;transition:none!important}
 }
+
+/* 2026-12-24: hamburger menu on desktop too (same as phones) */
+@media(min-width:1100px){
+  .burger{display:flex}
+  .nav:not(.open){display:none}
+  .nav.open{align-items:flex-start;padding:36px max(36px,calc((100vw - 1100px)/2)) 60px}
+  .nav.open a{max-width:1100px;width:100%}
+}
+/* 2026-12-24: slideshow crossfade even when the device reports reduced motion */
+.hero-slides.no-fade .hero-slide,.about-slides.no-fade .about-slide{transition:opacity 1.6s ease}
+@media(prefers-reduced-motion:reduce){
+  .hero-slide,.about-slide{transition:opacity 1.6s ease}
+}
+/* 2026-12-24: smooth reveal of content blocks on scroll (Terhon-style) */
+html.fv-anim .fv-r{opacity:0;transform:translate3d(0,28px,0);transition:opacity .8s cubic-bezier(.22,1,.36,1) var(--fv-d,0ms),transform .9s cubic-bezier(.22,1,.36,1) var(--fv-d,0ms)}
+html.fv-anim .fv-r.in{opacity:1;transform:translate3d(0,0,0)}

@@ -87,7 +87,7 @@
   function boot(root){
     var slides=[].slice.call(root.querySelectorAll('picture'));
     if(slides.length<2) return;
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('no-fade');
+    // Crossfade is driven by JS (below) so it also plays when the device reports reduced motion / animations off.
     var i=0, ms=parseInt(root.getAttribute('data-interval')||'6000',10);
     var timer=null;
     function load(el){
@@ -99,10 +99,31 @@
       }
     }
     slides.forEach(load);
+    var FADE=1600,fadeId=0;
+    function fade(el,from,to,id,done){
+      var t0=null;
+      function step(ts){
+        if(id!==fadeId) return;
+        if(t0===null) t0=ts;
+        var p=Math.min(1,(ts-t0)/FADE),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+        el.style.opacity=(from+(to-from)*e).toFixed(3);
+        if(p<1) requestAnimationFrame(step); else if(done) done();
+      }
+      requestAnimationFrame(step);
+    }
     function go(){
-      var n=(i+1)%slides.length;
-      slides[i].classList.remove('on');
-      slides[n].classList.add('on');
+      var prev=slides[i],n=(i+1)%slides.length,next=slides[n];
+      var id=++fadeId;
+      load(next);
+      next.style.zIndex='1';
+      prev.style.zIndex='0';
+      next.classList.add('on');
+      fade(next,0,1,id);
+      fade(prev,1,0,id,function(){
+        if(id!==fadeId) return;
+        prev.classList.remove('on');
+        prev.style.opacity='';prev.style.zIndex='';next.style.opacity='';next.style.zIndex='';
+      });
       i=n;
       load(slides[(i+1)%slides.length]);
     }
@@ -407,4 +428,59 @@
     });
   }
   window.addEventListener('scroll',onScroll,{passive:true});
+})();
+
+// FARULEV: Apple/Terhon-style smooth reveal of content blocks on scroll (all devices, also with reduced motion)
+(function(){
+  if(!document.body||document.body.classList.contains('tz-body')) return;
+  var main=document.getElementById('main');
+  if(!main) return;
+  var targets=[];
+  var secs=[].slice.call(main.querySelectorAll(':scope > section'));
+  secs.forEach(function(sec){
+    if(sec.classList.contains('hero')) return;
+    var wrap=sec.querySelector(':scope > .wrap')||sec;
+    var kids=[].slice.call(wrap.children);
+    if(!kids.length) kids=[sec];
+    kids.forEach(function(el,idx){
+      if(el.tagName==='SCRIPT') return;
+      el.classList.add('fv-r');
+      el.style.setProperty('--fv-d',(Math.min(idx,4)*70)+'ms');
+      targets.push(el);
+    });
+  });
+  if(!targets.length) return;
+  document.documentElement.classList.add('fv-anim');
+  function showEl(el){el.classList.add('in')}
+  function sweep(){
+    var h=window.innerHeight||800;
+    for(var j=0;j<targets.length;j++){
+      if(targets[j].classList.contains('in')) continue;
+      var r=targets[j].getBoundingClientRect();
+      if(r.top<h*0.96&&r.bottom>-40) showEl(targets[j]);
+    }
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){showEl(en.target);io.unobserve(en.target)} });
+    },{threshold:0.05,rootMargin:'0px 0px -4% 0px'});
+    targets.forEach(function(el){io.observe(el)});
+  }
+  sweep();
+  window.addEventListener('load',sweep,{once:true});
+  window.addEventListener('scroll',sweep,{passive:true});
+  window.addEventListener('resize',sweep,{passive:true});
+  // Safety: nothing stays hidden if something goes wrong
+  setTimeout(function(){ sweep(); },4000);
+  // Deep links (#book etc.)
+  window.addEventListener('hashchange',function(){ setTimeout(sweep,50); setTimeout(sweep,700); });
+})();
+
+// Desktop hamburger: close on Escape
+(function(){
+  var nav=document.getElementById('nav'),bg=document.querySelector('.burger');
+  if(!nav||!bg) return;
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');bg.setAttribute('aria-expanded','false');bg.focus();}
+  });
 })();
