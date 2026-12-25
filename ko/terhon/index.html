@@ -30,6 +30,35 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css?v=20261224b">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Terhon Zen","applicationCategory":"HealthApplication","operatingSystem":"Android 8+, Windows 10/11 (x64), macOS 13+","softwareVersion":"1.0.19","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/farulev/terhon-zen/releases/download/v1.0.19/terhon-zen-1.0.19-lite-release.apk","url":"https://farulev.com/ko/terhon/","description":"Android용 Terhon Zen. 40+ 자연 사운드스케이프, 위빠사나 타이머, 내장 명상 AI 어시스턴트. 무료, 광고 없음.","author":{"@type":"Person","name":"Rodion Farulev","url":"https://farulev.com/"}}</script>
+<style id="tz-dl-css">
+.tz-dl-hero{display:flex;flex-direction:column;align-items:center;gap:14px}
+.tz-dl-hero .tz-btn-w{min-width:176px;padding:14px 38px;font-size:16px;cursor:pointer;font-family:inherit}
+.tz-dl-hint{margin:0;font-size:13px;letter-spacing:.06em;color:rgba(245,245,247,.55)}
+.tz-dl-hint a{color:rgba(245,245,247,.62);text-decoration:none;border-bottom:1px solid rgba(201,163,106,.45);padding-bottom:2px;transition:color .2s ease,border-color .2s ease}
+.tz-dl-hint a:hover{color:#e0a868;border-bottom-color:#e0a868}
+.tz-plats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:960px;margin:6px auto 0;text-align:left}
+.tz-plat{display:flex;flex-direction:column;gap:10px;padding:28px 24px 24px;border-radius:22px;background:rgba(255,255,255,.035);border:1px solid rgba(201,163,106,.26);transition:border-color .25s ease,background .25s ease}
+.tz-plat:hover{border-color:rgba(201,163,106,.55);background:rgba(255,255,255,.05)}
+.tz-plat h3{margin:0;font-size:21px;font-weight:500;letter-spacing:-.02em;text-transform:none;color:#f5f5f7}
+.tz-plat p{margin:0;color:#a1a1a6;font-size:13.5px;line-height:1.55}
+.tz-plat .tz-plat-desc{flex:1}
+.tz-plat .tz-mac-note{font-size:12px;line-height:1.5;color:#86868b}
+.tz-plat .tz-btn-w{margin-top:10px;align-self:flex-start}
+.tz-dl-modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.tz-dl-modal.is-open{display:flex}
+.tz-dl-sheet{position:relative;width:min(440px,100%);background:#0b0b0c;border:1px solid rgba(201,163,106,.35);border-radius:26px;padding:30px 22px 20px;color:#f5f5f7;box-shadow:0 30px 90px rgba(0,0,0,.6);text-align:center;animation:tzDlIn .28s cubic-bezier(.22,1,.36,1) both}
+@keyframes tzDlIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.tz-dl-sheet h2{margin:0 0 6px;font-size:23px;font-weight:500;letter-spacing:-.02em}
+.tz-dl-lead{margin:0 0 20px;color:#86868b;font-size:14px}
+.tz-dl-opt{display:flex;flex-direction:column;gap:4px;padding:15px 18px;margin:0 0 10px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#f5f5f7;text-decoration:none;text-align:left;transition:border-color .2s ease,background .2s ease}
+.tz-dl-opt:hover,.tz-dl-opt:focus-visible,.tz-dl-opt.is-detected{border-color:rgba(201,163,106,.75);background:rgba(201,163,106,.09);color:#f5f5f7}
+.tz-dl-opt strong{font-weight:500;font-size:16px}
+.tz-dl-opt span{color:#a1a1a6;font-size:12.5px;line-height:1.45}
+.tz-dl-x{position:absolute;top:12px;right:14px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.06);color:#d2d2d7;font-size:20px;line-height:1;cursor:pointer}
+.tz-dl-x:hover{background:rgba(255,255,255,.12);color:#fff}
+@media (max-width:760px){.tz-plats{grid-template-columns:1fr;max-width:420px}.tz-plat .tz-btn-w{align-self:stretch}}
+@media (prefers-reduced-motion:reduce){.tz-dl-sheet{animation:none}}
+</style>
 </head>
 
 <body class="tz-body">
@@ -51,7 +80,10 @@
  <div class="tz-hero-caption">
   <h1>Terhon Zen</h1>
   <p class="tz-hero-sub">고요함. 사운드. 오프라인 AI.</p>
-  <p class="tz-pills-cta"><a class="tz-btn-w" href="https://github.com/farulev/terhon-zen/releases/download/v1.0.19/terhon-zen-1.0.19-lite-release.apk" download>Android 다운로드</a><a class="tz-btn-w" href="https://github.com/farulev/terhon-zen-windows/releases/download/v1.0.20/TerhonZen-Setup-1.0.20.exe" download>Windows 다운로드</a><a class="tz-btn-w" href="https://github.com/farulev/terhon-zen/releases/latest/download/TerhonZen-macOS-Full.dmg" title="macOS Full: 명상과 위빠사나를 위한 오프라인 AI가 포함된 유니버설 빌드" download>macOS Full 다운로드</a><a class="tz-btn-w" href="https://github.com/farulev/terhon-zen/releases/latest/download/TerhonZen-macOS-Lite.dmg" title="macOS Lite: 가벼운 유니버설 빌드" download>macOS Lite 다운로드</a></p>
+<div class="tz-dl-hero">
+   <button type="button" class="tz-btn-w tz-dl-open" aria-haspopup="dialog" aria-controls="tz-dl-modal">다운로드</button>
+   <p class="tz-dl-hint"><a href="#download">Android &middot; Windows &middot; macOS</a></p>
+  </div>
  </div>
 </section>
 
@@ -93,11 +125,14 @@
  </div>
 </div></section>
 
-<section class="tz-end">
+<section id="download" class="tz-end">
  <h2>Terhon Zen</h2>
  <p class="tz-end-sub">무료. 광고 없음. 오프라인.</p>
- <p class="tz-pills-cta"><a class="tz-btn-w" href="https://github.com/farulev/terhon-zen/releases/download/v1.0.19/terhon-zen-1.0.19-lite-release.apk" download>Android 다운로드</a><a class="tz-btn-w" href="https://github.com/farulev/terhon-zen-windows/releases/download/v1.0.20/TerhonZen-Setup-1.0.20.exe" download>Windows 다운로드</a><a class="tz-btn-w" href="https://github.com/farulev/terhon-zen/releases/latest/download/TerhonZen-macOS-Full.dmg" title="macOS Full: 명상과 위빠사나를 위한 오프라인 AI가 포함된 유니버설 빌드" download>macOS Full 다운로드</a><a class="tz-btn-w" href="https://github.com/farulev/terhon-zen/releases/latest/download/TerhonZen-macOS-Lite.dmg" title="macOS Lite: 가벼운 유니버설 빌드" download>macOS Lite 다운로드</a></p>
- <p class="tz-end-links tz-mac-note" style="margin-top:12px;font-size:12px">macOS: 처음 실행할 때 Terhon Zen을 오른쪽 클릭하고 열기를 선택하거나, 시스템 설정, 개인정보 보호 및 보안에서 확인 없이 열기를 선택하세요.</p>
+<div class="tz-plats">
+  <div class="tz-plat" data-os="android"><h3>Android</h3><p class="tz-plat-desc">Android 스마트폰 및 태블릿용 APK</p><a class="tz-btn-w" href="https://github.com/farulev/terhon-zen/releases/download/v1.0.19/terhon-zen-1.0.19-lite-release.apk" download>다운로드</a></div>
+  <div class="tz-plat" data-os="windows"><h3>Windows</h3><p class="tz-plat-desc">Windows 10 및 11용 설치 파일</p><a class="tz-btn-w" href="https://github.com/farulev/terhon-zen-windows/releases/download/v1.0.20/TerhonZen-Setup-1.0.20.exe" download>다운로드</a></div>
+  <div class="tz-plat" data-os="macos"><h3>macOS</h3><p class="tz-plat-desc">Mac용, 모든 사운드와 장면, 명상과 위빠사나를 위한 오프라인 AI 포함</p><p class="tz-mac-note">처음 실행할 때 Terhon Zen을 오른쪽 클릭하고 열기를 선택하거나, 시스템 설정, 개인정보 보호 및 보안에서 확인 없이 열기를 선택하세요.</p><a class="tz-btn-w" href="https://github.com/farulev/terhon-zen/releases/latest/download/TerhonZen-macOS-Full.dmg" download>다운로드</a></div>
+ </div>
  <p class="tz-end-links">Android v1.0.19 &middot; Windows v1.0.20 &middot; <a href="https://github.com/farulev/terhon-zen/releases/tag/v1.0.19" target="_blank" rel="noopener">GitHub</a> &middot; <a href="mailto:support@terhon.com">support@terhon.com</a></p>
 </section>
 </main>
@@ -108,5 +143,34 @@
  <button class="nx" type="button" aria-label="다음">&rsaquo;</button>
 </div>
 <script src="/assets/js/main.js?v=20261222tz5" defer></script>
+<div class="tz-dl-modal" id="tz-dl-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="tz-dl-title">
+ <div class="tz-dl-sheet">
+  <button class="tz-dl-x" type="button" aria-label="닫기">&times;</button>
+  <h2 id="tz-dl-title">플랫폼을 선택하세요</h2>
+  <p class="tz-dl-lead">Terhon Zen은 모든 플랫폼에서 무료입니다.</p>
+  <a class="tz-dl-opt" data-os="android" href="https://github.com/farulev/terhon-zen/releases/download/v1.0.19/terhon-zen-1.0.19-lite-release.apk" download><strong>Android</strong><span>Android 스마트폰 및 태블릿용 APK</span></a>
+  <a class="tz-dl-opt" data-os="windows" href="https://github.com/farulev/terhon-zen-windows/releases/download/v1.0.20/TerhonZen-Setup-1.0.20.exe" download><strong>Windows</strong><span>Windows 10 및 11용 설치 파일</span></a>
+  <a class="tz-dl-opt" data-os="macos" href="https://github.com/farulev/terhon-zen/releases/latest/download/TerhonZen-macOS-Full.dmg" download><strong>macOS</strong><span>Mac용, 모든 사운드와 장면, 명상과 위빠사나를 위한 오프라인 AI 포함</span><span class="tz-mac-note">처음 실행할 때 Terhon Zen을 오른쪽 클릭하고 열기를 선택하거나, 시스템 설정, 개인정보 보호 및 보안에서 확인 없이 열기를 선택하세요.</span></a>
+ </div>
+</div>
+<script>
+(function(){
+  var modal=document.getElementById('tz-dl-modal');
+  if(!modal) return;
+  var last=null;
+  function open(e){ if(e) e.preventDefault(); last=document.activeElement; modal.classList.add('is-open'); modal.setAttribute('aria-hidden','false'); document.documentElement.style.overflow='hidden'; var f=modal.querySelector('.tz-dl-opt.is-detected')||modal.querySelector('.tz-dl-opt'); if(f) f.focus(); }
+  function close(){ modal.classList.remove('is-open'); modal.setAttribute('aria-hidden','true'); document.documentElement.style.overflow=''; if(last&&last.focus) last.focus(); }
+  [].forEach.call(document.querySelectorAll('.tz-dl-open'),function(b){ b.addEventListener('click',open); });
+  modal.addEventListener('click',function(e){ if(e.target===modal) close(); });
+  var x=modal.querySelector('.tz-dl-x'); if(x) x.addEventListener('click',close);
+  [].forEach.call(modal.querySelectorAll('.tz-dl-opt'),function(a){ a.addEventListener('click',function(){ setTimeout(close,300); }); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&modal.classList.contains('is-open')) close(); });
+  var ua=navigator.userAgent||'', p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'', os='';
+  if(/Android/i.test(ua)) os='android';
+  else if(/Win/i.test(p)||/Windows/i.test(ua)) os='windows';
+  else if(/Mac/i.test(p)&&!(navigator.maxTouchPoints>1)) os='macos';
+  if(os){ var el=modal.querySelector('[data-os="'+os+'"]'); if(el) el.classList.add('is-detected'); var card=document.querySelector('.tz-plat[data-os="'+os+'"]'); if(card) card.classList.add('is-detected'); }
+})();
+</script>
 </body>
 </html>
