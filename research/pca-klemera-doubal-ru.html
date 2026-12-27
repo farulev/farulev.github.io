@@ -1,0 +1,524 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@page { size: A4; margin: 16mm 15mm; }
+body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #1a1a1a; }
+h1 { font-size: 16pt; color: #163a5f; }
+h2 { font-size: 13pt; color: #1f4e79; border-bottom: 1px solid #d0dbe5; }
+h3 { font-size: 11pt; color: #2b5c8f; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 8pt; }
+th, td { border: 1px solid #cbd5e1; padding: 3px 5px; }
+th { background: #eef4fa; }
+img { max-width: 100%; height: auto; display: block; margin: 8px auto; }
+</style></head><body><h1>Объединение метода главных компонент и метода Klemera-Doubal для оценки биологического возраста по метилированию ДНК</h1>
+<p><strong>Проект:</strong> Родион Фарулев</p>
+<p><strong>Проведение исследования:</strong> расчеты, анализ и текст подготовлены AI-ассистентом по просьбе Родиона Фарулева на открытых данных NCBI GEO. Это открытый препринт. Он не проходил рецензирование.</p>
+<p><strong>Дата:</strong> 27 декабря 2026 г.</p>
+<p><strong>Данные:</strong> GSE40279 (Hannum et al., 2013; n = 656, обучающая когорта) и GSE87571 (Johansson et al., 2013; n = 729, независимая внешняя валидация)</p>
+<p><strong>Код и результаты:</strong> https://github.com/farulev/pca-klemera-doubal-biological-age</p>
+<h2>Аннотация</h2>
+<p>Эпигенетические PC-часы снижают технический шум, заменяя отдельные CpG-сайты главными компонентами метилирования ДНК. Эти компоненты обычно объединяют обычной или регуляризованной регрессией на хронологический возраст. Метод Klemera-Doubal (KDM) объединяет биомаркеры иначе: он использует обратную регрессию каждого биомаркера на хронологический возраст. В работе проверено, можно ли объединить PCA и KDM на данных метилирования крови Illumina HumanMethylation450 и является ли такая комбинация математически несостоятельной.</p>
+<p>Модели обучались на GSE40279 (n = 656, возраст 19-101 год) и проверялись на независимой когорте GSE87571 (n = 729, возраст 14-94 года). Вариант KDM с хронологическим возрастом, BA_EC, вырождается на ортогональных главных компонентах метилирования: оценка дисперсии биологического возраста s_BA^2 была отрицательной при всех проверенных значениях числа компонент от K = 5 до K = 250, как без коррекции клеточного состава, так и после нее (диапазон от -699 до -148). При ограничении s_BA^2 &gt; 0 оценка BA_EC схлопывается к хронологическому возрасту. Вариант без хронологического возраста, BA_E, остается работоспособным. На GSE87571 модель PCA + KDM BA_E калибрована лучше, чем регрессионные PC-часы. После коррекции клеточного состава методом робастных частичных корреляций (RPC) модель PCA + KDM BA_E при K = 50 дала MAE = 7.04 года, R^2 = 0.816 и калибровочный наклон 0.902, тогда как PC-Ridge дала MAE = 15.36 года, а PC-OLS на тех же 50 компонентах дала MAE = 11.82 года. Прямые CpG-часы точнее предсказывают хронологический возраст (CpG ElasticNet: MAE = 3.44 года; Horvath 2013: MAE = 3.90 года). При моделированном техническом шуме sigma = 0.02 разброс повторов у PCA + KDM BA_E (K = 30, без коррекции) составил 0.18 года (ICC = 0.9999) против 3.16 года у Horvath 2013. В обоих открытых наборах нет данных о смертности, поэтому прогноз продолжительности жизни не проверялся.</p>
+<p><strong>Ключевые слова:</strong> биологический возраст, метилирование ДНК, метод главных компонент, метод Klemera-Doubal, эпигенетические часы, клеточный состав крови</p>
+<h2>1. Введение</h2>
+<p>Метилирование ДНК в CpG-сайтах систематически меняется с возрастом и используется для оценки биологического возраста. Horvath (2013) построил мультитканевые часы по 353 CpG. Hannum et al. (2013) построили часы для крови по 71 CpG. Эти часы точно предсказывают хронологический возраст, но техническая вариация между измерениями на микрочипе может сдвигать оценку на годы, что ограничивает продольное применение.</p>
+<p>Higgins-Chen et al. (2022) предложили PC-часы. Профили метилирования сжимаются методом главных компонент, после чего компоненты регрессируют на хронологический возраст. Усреднение по многим CpG подавляет технический шум и повышает надежность повторных измерений. Однако регрессионный шаг сжимает предсказания к среднему обучающей когорты. Если модель, обученная на более пожилой когорте, применяется к более молодой и широкой когорте, это сжатие дает систематический сдвиг возраста и калибровочный наклон заметно меньше 1.</p>
+<p>Klemera и Doubal (2006) предложили другой способ объединять биомаркеры в оценку биологического возраста. Вместо регрессии возраста на биомаркеры KDM регрессирует каждый биомаркер на хронологический возраст и объединяет обратные предсказания. Версия без хронологического возраста как дополнительного члена обозначается BA_E. Версия, которая дополнительно включает хронологический возраст, обозначается BA_EC и зависит от оценки дисперсии биологического возраста s_BA^2. Если эта оценка не положительна, стандартная форма BA_EC неприменима.</p>
+<p>Вопрос работы состоит в том, можно ли объединить PCA и KDM для метилирования ДНК или такая комбинация невозможна. Анализ разделяет два режима KDM, сравнивает их с регрессионными PC-часами и с опубликованными CpG-часами и оценивает внешнюю калибровку, коррекцию клеточного состава и устойчивость к техническому шуму. Работа не утверждает, что оценка PCA + KDM лучше предсказывает смертность, потому что использованные открытые когорты не содержат данных о смертности.</p>
+<h2>2. Методы</h2>
+<h3>2.1 Когорты</h3>
+<p>Обучающая когорта - GSE40279 (Hannum et al., 2013): цельная кровь, Illumina Infinium HumanMethylation450, обработка BeadStudio. Все 656 образцов имели валидный возраст от 19 до 101 года, среднее 64.04 года, стандартное отклонение 14.73 года. Матрица содержала 473 034 CpG. В этой когорте воспроизвелись известные возрастные маркеры: cg16867657 (ELOVL2, r = +0.8585), cg06639320 (FHL2, r = +0.7471), cg24724428 (ELOVL2, r = +0.7446) и cg10501210 (MIR29B2CHG, r = -0.7260).</p>
+<p>Внешняя валидационная когорта - GSE87571 (Johansson et al., 2013): цельная кровь, Illumina 450K, нормализация SWAN в minfi. Из 732 образцов 729 имели валидный возраст от 14 до 94 лет, среднее 47.40 года.</p>
+<h3>2.2 Отбор признаков и защита от утечки данных</h3>
+<p>Для PCA отобраны 50 000 наиболее вариабельных CpG без пропусков в GSE40279. Возраст при этом отборе не использовался. Все 50 000 CpG и все 744 референсных CpG методов EpiDISH, Horvath и Hannum присутствовали в GSE87571. Пропуски в GSE87571 (0.40% значений) заполнялись средними обучающей когорты GSE40279. В 5-кратной кросс-валидации на GSE40279 центрирование, коррекция клеточного состава, PCA, отбор компонент и обучение моделей выполнялись внутри каждого обучающего фолда.</p>
+<h3>2.3 Клеточный состав крови</h3>
+<p>Доли клеток оценивались по референсной матрице EpiDISH centDHSbloodDMC.m (333 CpG и 7 типов лейкоцитов: B, NK, CD4T, CD8T, Mono, Neutro и Eosino). Пересечение составило 326 из 333 CpG в обеих когортах. Сравнивались два алгоритма: ограниченная проекция Houseman (CP; Houseman et al., 2012), которая решает квадратичную задачу с неотрицательными весами и суммой весов не больше 1, и робастные частичные корреляции EpiDISH (RPC; Teschendorff et al., 2017), которые используют M-оценку Хьюбера, обнуляют отрицательные веса и нормируют сумму весов к 1.</p>
+<p>Для коррекции клеточного состава каждый CpG в GSE40279 регрессировали на шесть долей клеток (B, NK, CD4T, CD8T, Mono и Neutro). Eosino исключен, чтобы избежать мультиколлинеарности. Предсказанный клеточный вклад вычитался из обеих когорт только по коэффициентам, оцененным в обучающей когорте.</p>
+<h3>2.4 Модели</h3>
+<p>Сравнивались:</p>
+<ul>
+<li>Опубликованные часы: Horvath (2013), 353 из 353 CpG, стандартное преобразование для взрослых с adult age = 20 и intercept = 0.695507258, и Hannum (2013), 71 из 71 CpG. На GSE40279 часы Hannum являются внутривыборочными, на GSE87571 они проверяются внешне.</li>
+<li>CpG ElasticNet: ElasticNetCV на 1000 CpG, наиболее связанных с возрастом внутри обучающей выборки.</li>
+<li>PC-часы в смысле Higgins-Chen et al. (2022): PCA и затем PC-OLS, PC-Ridge (RidgeCV) или PC-ElasticNet (ElasticNetCV).</li>
+<li>PCA + KDM по формулам Klemera и Doubal (2006), в реализации, соответствующей BioAge (Kwon and Belsky, 2021), для BA_E, характеристической корреляции r_char, s_BA^2 и BA_EC. Число ведущих компонент: K из набора {5, 10, 15, 20, 30, 50, 75, 100, 150, 200, 250}. Компоненты также отбирались по порогам |r| &gt;= 0.20, 0.15 и 0.10.</li>
+</ul>
+<h3>2.5 Технический шум</h3>
+<p>К beta-матрице GSE87571 добавлялся гауссовский шум с sigma из набора {0.01, 0.02, 0.03, 0.05}, с обрезкой в [0, 1] и 15 повторами Монте-Карло на образец. Надежность описывалась стандартным отклонением предсказанного возраста между повторами и коэффициентом внутриклассовой корреляции (ICC).</p>
+<h3>2.6 Метрики</h3>
+<p>Точность измерялась корреляцией Пирсона (r), средней абсолютной ошибкой (MAE), корнем из средней квадратичной ошибки (RMSE) и R^2. Калибровочный наклон - это наклон регрессии предсказанного биологического возраста на хронологический возраст, как он сохранен в таблицах результатов. Сдвиг (bias) - среднее значение разности предсказанного и хронологического возраста.</p>
+<h2>3. Результаты</h2>
+<h3>3.1 Клеточный состав</h3>
+<p>Houseman CP и EpiDISH RPC были высоко согласованы и воспроизвели известные признаки иммуностарения: доля B-клеток снижалась с возрастом (r = -0.252 в GSE40279; r = -0.265 в GSE87571), доля CD4T снижалась (r = -0.183 и -0.333), а доля моноцитов росла (r = +0.371 и +0.154).</p>
+<table>
+<thead>
+<tr>
+<th>Тип клеток</th>
+<th style="text-align: right;">GSE40279 CP, среднее</th>
+<th style="text-align: right;">GSE40279 r с возрастом</th>
+<th style="text-align: right;">GSE87571 CP, среднее</th>
+<th style="text-align: right;">GSE87571 RPC, среднее</th>
+<th style="text-align: right;">GSE87571 r(CP, RPC)</th>
+<th style="text-align: right;">GSE87571 r с возрастом</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B</td>
+<td style="text-align: right;">0.053</td>
+<td style="text-align: right;">-0.252</td>
+<td style="text-align: right;">0.079</td>
+<td style="text-align: right;">0.050</td>
+<td style="text-align: right;">0.947</td>
+<td style="text-align: right;">-0.265</td>
+</tr>
+<tr>
+<td>NK</td>
+<td style="text-align: right;">0.076</td>
+<td style="text-align: right;">+0.072</td>
+<td style="text-align: right;">0.126</td>
+<td style="text-align: right;">0.091</td>
+<td style="text-align: right;">0.924</td>
+<td style="text-align: right;">+0.351</td>
+</tr>
+<tr>
+<td>CD4T</td>
+<td style="text-align: right;">0.140</td>
+<td style="text-align: right;">-0.183</td>
+<td style="text-align: right;">0.215</td>
+<td style="text-align: right;">0.104</td>
+<td style="text-align: right;">0.873</td>
+<td style="text-align: right;">-0.333</td>
+</tr>
+<tr>
+<td>CD8T</td>
+<td style="text-align: right;">0.057</td>
+<td style="text-align: right;">-0.142</td>
+<td style="text-align: right;">0.004</td>
+<td style="text-align: right;">0.062</td>
+<td style="text-align: right;">0.600</td>
+<td style="text-align: right;">+0.131</td>
+</tr>
+<tr>
+<td>Mono</td>
+<td style="text-align: right;">0.087</td>
+<td style="text-align: right;">+0.371</td>
+<td style="text-align: right;">0.085</td>
+<td style="text-align: right;">0.076</td>
+<td style="text-align: right;">0.778</td>
+<td style="text-align: right;">+0.154</td>
+</tr>
+<tr>
+<td>Neutro</td>
+<td style="text-align: right;">0.553</td>
+<td style="text-align: right;">+0.119</td>
+<td style="text-align: right;">0.489</td>
+<td style="text-align: right;">0.617</td>
+<td style="text-align: right;">0.967</td>
+<td style="text-align: right;">+0.047</td>
+</tr>
+<tr>
+<td>Eosino</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">+0.065</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.860</td>
+<td style="text-align: right;">-0.008</td>
+</tr>
+</tbody>
+</table>
+<p>В GSE87571 Houseman CP оценил среднюю долю CD8T как 0.004, а EpiDISH RPC оценил ее как 0.062, то есть так же, как в GSE40279. Это согласуется с тем, что последующая коррекция на основе RPC дала лучшую внешнюю калибровку, чем коррекция на основе CP.</p>
+<p><img alt="Рисунок 1. Деконволюция клеток крови методами Houseman CP и EpiDISH RPC." src="figures/fig1_cell_deconvolution_cp_vs_rpc.png" /></p>
+<h3>3.2 Внутренняя кросс-валидация</h3>
+<p>В 5-кратной кросс-валидации на GSE40279 обучающие и тестовые фолды имеют одно и то же среднее возраста, 64.0 года. Регуляризованная регрессия тогда получает небольшое преимущество по RMSE за счет сжатия предсказаний к среднему, а PCA + KDM BA_E сохраняет более высокий калибровочный наклон, примерно 0.75-0.83 против 0.58-0.60 у регрессионных PC-часов.</p>
+<table>
+<thead>
+<tr>
+<th>Режим</th>
+<th>Модель</th>
+<th style="text-align: right;">r</th>
+<th style="text-align: right;">MAE (лет)</th>
+<th style="text-align: right;">RMSE (лет)</th>
+<th style="text-align: right;">R^2</th>
+<th style="text-align: right;">Наклон</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Опубликованные</td>
+<td>Horvath (2013), 353 CpG</td>
+<td style="text-align: right;">0.9183</td>
+<td style="text-align: right;">4.77</td>
+<td style="text-align: right;">6.33</td>
+<td style="text-align: right;">0.816</td>
+<td style="text-align: right;">0.797</td>
+</tr>
+<tr>
+<td>Опубликованные</td>
+<td>Hannum (2013), 71 CpG, внутри выборки</td>
+<td style="text-align: right;">0.9461</td>
+<td style="text-align: right;">5.51</td>
+<td style="text-align: right;">6.78</td>
+<td style="text-align: right;">0.788</td>
+<td style="text-align: right;">0.842</td>
+</tr>
+<tr>
+<td>Без коррекции</td>
+<td>CpG ElasticNet</td>
+<td style="text-align: right;">0.9238</td>
+<td style="text-align: right;">4.13</td>
+<td style="text-align: right;">5.64</td>
+<td style="text-align: right;">0.854</td>
+<td style="text-align: right;">0.855</td>
+</tr>
+<tr>
+<td>Без коррекции</td>
+<td>PC-Ridge (250 PC)</td>
+<td style="text-align: right;">0.8403</td>
+<td style="text-align: right;">6.32</td>
+<td style="text-align: right;">8.21</td>
+<td style="text-align: right;">0.689</td>
+<td style="text-align: right;">0.596</td>
+</tr>
+<tr>
+<td>Без коррекции</td>
+<td>PC-ElasticNet (250 PC)</td>
+<td style="text-align: right;">0.8402</td>
+<td style="text-align: right;">6.29</td>
+<td style="text-align: right;">8.18</td>
+<td style="text-align: right;">0.691</td>
+<td style="text-align: right;">0.604</td>
+</tr>
+<tr>
+<td>Без коррекции</td>
+<td>PC-OLS (top 30 PC)</td>
+<td style="text-align: right;">0.8124</td>
+<td style="text-align: right;">6.68</td>
+<td style="text-align: right;">8.70</td>
+<td style="text-align: right;">0.651</td>
+<td style="text-align: right;">0.583</td>
+</tr>
+<tr>
+<td>Без коррекции</td>
+<td>PCA + KDM BA_E (top 30 PC)</td>
+<td style="text-align: right;">0.8047</td>
+<td style="text-align: right;">6.77</td>
+<td style="text-align: right;">9.01</td>
+<td style="text-align: right;">0.626</td>
+<td style="text-align: right;">0.766</td>
+</tr>
+<tr>
+<td>Без коррекции</td>
+<td>PCA + KDM BA_E (top 50 PC)</td>
+<td style="text-align: right;">0.8207</td>
+<td style="text-align: right;">6.38</td>
+<td style="text-align: right;">8.52</td>
+<td style="text-align: right;">0.666</td>
+<td style="text-align: right;">0.747</td>
+</tr>
+<tr>
+<td>Коррекция CP</td>
+<td>CpG ElasticNet</td>
+<td style="text-align: right;">0.7816</td>
+<td style="text-align: right;">7.32</td>
+<td style="text-align: right;">9.27</td>
+<td style="text-align: right;">0.604</td>
+<td style="text-align: right;">0.545</td>
+</tr>
+<tr>
+<td>Коррекция CP</td>
+<td>PC-Ridge (250 PC)</td>
+<td style="text-align: right;">0.6842</td>
+<td style="text-align: right;">8.96</td>
+<td style="text-align: right;">11.29</td>
+<td style="text-align: right;">0.413</td>
+<td style="text-align: right;">0.307</td>
+</tr>
+<tr>
+<td>Коррекция CP</td>
+<td>PCA + KDM BA_E (top 50 PC)</td>
+<td style="text-align: right;">0.6948</td>
+<td style="text-align: right;">8.99</td>
+<td style="text-align: right;">11.69</td>
+<td style="text-align: right;">0.370</td>
+<td style="text-align: right;">0.716</td>
+</tr>
+</tbody>
+</table>
+<h3>3.3 Вырождение BA_EC</h3>
+<p>При K от 5 до 250, как без коррекции клеточного состава, так и после коррекции Houseman CP, исходная оценка s_BA^2 была отрицательной, от -699 до -148. Характеристические корреляции отдельных главных компонент с возрастом были умеренными, r_char = 0.09-0.34. В этом случае шумовая поправка в формуле дисперсии BA_EC превышает наблюдаемую дисперсию BA_E относительно хронологического возраста, и s_BA^2 становится отрицательной. Если реализация требует s_BA^2 &gt; 0, BA_EC схлопывается к хронологическому возрасту: r = 1.0000 и MAE = 0.00 года. Это объясняет, почему прямое применение стандартных реализаций KDM, включая режим BA_EC пакета BioAge, к главным компонентам метилирования не работает.</p>
+<p>BA_E не использует эту поправку дисперсии и не схлопывается.</p>
+<h3>3.4 Внешняя валидация</h3>
+<p>Перенос на GSE87571 меняет распределение возраста и протокол нормализации. При этом сдвиге PCA + KDM BA_E имела меньшую MAE и калибровочный наклон ближе к 1, чем регрессионные PC-модели.</p>
+<table>
+<thead>
+<tr>
+<th>Режим</th>
+<th>Модель</th>
+<th style="text-align: right;">r</th>
+<th style="text-align: right;">MAE (лет)</th>
+<th style="text-align: right;">RMSE (лет)</th>
+<th style="text-align: right;">R^2</th>
+<th style="text-align: right;">Наклон</th>
+<th style="text-align: right;">Сдвиг (лет)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Опубликованные</td>
+<td>Horvath (2013)</td>
+<td style="text-align: right;">0.9713</td>
+<td style="text-align: right;">3.90</td>
+<td style="text-align: right;">5.05</td>
+<td style="text-align: right;">0.942</td>
+<td style="text-align: right;">0.979</td>
+<td style="text-align: right;">+0.33</td>
+</tr>
+<tr>
+<td>Опубликованные</td>
+<td>Hannum (2013)</td>
+<td style="text-align: right;">0.9750</td>
+<td style="text-align: right;">5.13</td>
+<td style="text-align: right;">6.15</td>
+<td style="text-align: right;">0.914</td>
+<td style="text-align: right;">0.944</td>
+<td style="text-align: right;">+4.01</td>
+</tr>
+<tr>
+<td>Без коррекции</td>
+<td>CpG ElasticNet</td>
+<td style="text-align: right;">0.9819</td>
+<td style="text-align: right;">3.44</td>
+<td style="text-align: right;">4.29</td>
+<td style="text-align: right;">0.958</td>
+<td style="text-align: right;">0.974</td>
+<td style="text-align: right;">+1.63</td>
+</tr>
+<tr>
+<td>Без коррекции</td>
+<td>PC-OLS (top 30 PC)</td>
+<td style="text-align: right;">0.9412</td>
+<td style="text-align: right;">11.47</td>
+<td style="text-align: right;">13.73</td>
+<td style="text-align: right;">0.570</td>
+<td style="text-align: right;">0.569</td>
+<td style="text-align: right;">+9.43</td>
+</tr>
+<tr>
+<td>Без коррекции</td>
+<td>PC-Ridge (250 PC)</td>
+<td style="text-align: right;">0.9558</td>
+<td style="text-align: right;">10.96</td>
+<td style="text-align: right;">13.06</td>
+<td style="text-align: right;">0.611</td>
+<td style="text-align: right;">0.597</td>
+<td style="text-align: right;">+9.20</td>
+</tr>
+<tr>
+<td>Без коррекции</td>
+<td>PC-ElasticNet (250 PC)</td>
+<td style="text-align: right;">0.9554</td>
+<td style="text-align: right;">10.97</td>
+<td style="text-align: right;">13.08</td>
+<td style="text-align: right;">0.609</td>
+<td style="text-align: right;">0.596</td>
+<td style="text-align: right;">+9.20</td>
+</tr>
+<tr>
+<td>Без коррекции</td>
+<td>PCA + KDM BA_E (top 30 PC)</td>
+<td style="text-align: right;">0.9379</td>
+<td style="text-align: right;">8.50</td>
+<td style="text-align: right;">10.07</td>
+<td style="text-align: right;">0.768</td>
+<td style="text-align: right;">0.734</td>
+<td style="text-align: right;">+6.17</td>
+</tr>
+<tr>
+<td>Без коррекции</td>
+<td>PCA + KDM BA_E (top 75 PC)</td>
+<td style="text-align: right;">0.9506</td>
+<td style="text-align: right;">8.01</td>
+<td style="text-align: right;">9.48</td>
+<td style="text-align: right;">0.795</td>
+<td style="text-align: right;">0.737</td>
+<td style="text-align: right;">+5.50</td>
+</tr>
+<tr>
+<td>Без коррекции</td>
+<td>PCA + KDM BA_E (</td>
+<td style="text-align: right;">r</td>
+<td style="text-align: right;">&gt;= 0.15)</td>
+<td style="text-align: right;">0.8811</td>
+<td style="text-align: right;">8.12</td>
+<td style="text-align: right;">10.04</td>
+<td style="text-align: right;">0.770</td>
+</tr>
+<tr>
+<td>Houseman CP</td>
+<td>PC-Ridge (250 PC)</td>
+<td style="text-align: right;">0.8847</td>
+<td style="text-align: right;">16.52</td>
+<td style="text-align: right;">19.77</td>
+<td style="text-align: right;">0.108</td>
+<td style="text-align: right;">0.351</td>
+<td style="text-align: right;">+13.83</td>
+</tr>
+<tr>
+<td>Houseman CP</td>
+<td>PC-ElasticNet (250 PC)</td>
+<td style="text-align: right;">0.8684</td>
+<td style="text-align: right;">16.40</td>
+<td style="text-align: right;">19.60</td>
+<td style="text-align: right;">0.123</td>
+<td style="text-align: right;">0.363</td>
+<td style="text-align: right;">+13.70</td>
+</tr>
+<tr>
+<td>Houseman CP</td>
+<td>PC-OLS (top 30 PC)</td>
+<td style="text-align: right;">0.8867</td>
+<td style="text-align: right;">13.94</td>
+<td style="text-align: right;">16.49</td>
+<td style="text-align: right;">0.379</td>
+<td style="text-align: right;">0.476</td>
+<td style="text-align: right;">+11.18</td>
+</tr>
+<tr>
+<td>Houseman CP</td>
+<td>PCA + KDM BA_E (top 50 PC)</td>
+<td style="text-align: right;">0.8974</td>
+<td style="text-align: right;">8.91</td>
+<td style="text-align: right;">10.84</td>
+<td style="text-align: right;">0.732</td>
+<td style="text-align: right;">0.862</td>
+<td style="text-align: right;">+5.53</td>
+</tr>
+<tr>
+<td>Houseman CP</td>
+<td>PCA + KDM BA_E (top 250 PC)</td>
+<td style="text-align: right;">0.9111</td>
+<td style="text-align: right;">8.71</td>
+<td style="text-align: right;">10.53</td>
+<td style="text-align: right;">0.747</td>
+<td style="text-align: right;">0.839</td>
+<td style="text-align: right;">+5.10</td>
+</tr>
+<tr>
+<td>EpiDISH RPC</td>
+<td>PC-Ridge (250 PC)</td>
+<td style="text-align: right;">0.8982</td>
+<td style="text-align: right;">15.36</td>
+<td style="text-align: right;">18.45</td>
+<td style="text-align: right;">0.223</td>
+<td style="text-align: right;">0.365</td>
+<td style="text-align: right;">+12.50</td>
+</tr>
+<tr>
+<td>EpiDISH RPC</td>
+<td>PC-OLS (top 50 PC)</td>
+<td style="text-align: right;">0.9146</td>
+<td style="text-align: right;">11.82</td>
+<td style="text-align: right;">13.98</td>
+<td style="text-align: right;">0.554</td>
+<td style="text-align: right;">0.548</td>
+<td style="text-align: right;">+9.20</td>
+</tr>
+<tr>
+<td>EpiDISH RPC</td>
+<td>PCA + KDM BA_E (top 50 PC)</td>
+<td style="text-align: right;">0.9128</td>
+<td style="text-align: right;">7.04</td>
+<td style="text-align: right;">8.98</td>
+<td style="text-align: right;">0.816</td>
+<td style="text-align: right;">0.902</td>
+<td style="text-align: right;">+2.80</td>
+</tr>
+</tbody>
+</table>
+<p>Без коррекции клеточного состава PCA + KDM BA_E при K = 75 дала MAE = 8.01 года, R^2 = 0.795 и наклон 0.737, тогда как PC-Ridge дала MAE = 10.96 года, PC-ElasticNet дала 10.97 года, а PC-OLS при K = 30 дала 11.47 года.</p>
+<p>После коррекции Houseman CP модель PCA + KDM BA_E при K = 50 дала MAE = 8.91 года, R^2 = 0.732 и наклон 0.862, против 16.52 года у PC-Ridge и 13.94 года у PC-OLS при K = 30.</p>
+<p>После коррекции EpiDISH RPC модель PCA + KDM BA_E при K = 50 дала MAE = 7.04 года, r = 0.913, R^2 = 0.816 и наклон 0.902, против 15.36 года у PC-Ridge и 11.82 года у PC-OLS на тех же 50 компонентах.</p>
+<p>У регрессионных PC-моделей внешний сдвиг составлял примерно от +9.2 до +13.8 года. Это ожидаемое следствие сжатия к более пожилому среднему обучающей когорты, 64.0 года, когда среднее внешней когорты равно 47.4 года. BA_E использует обратную регрессию каждой компоненты на хронологический возраст и нормировку на сумму квадратов наклонов, деленных на остаточные дисперсии, что уменьшает это калибровочное сжатие.</p>
+<p><img alt="Рисунок 2. Внешняя валидация на GSE87571." src="figures/fig2_external_scatter_comparison.png" /></p>
+<p><img alt="Рисунок 3. PCA + KDM BA_E и PC-OLS при разном числе компонент и вырождение s_BA^2." src="figures/fig3_kdm_vs_ols_k_sweep.png" /></p>
+<p><img alt="Рисунок 4. Внутренняя кросс-валидация в сравнении с внешней валидацией." src="figures/fig5_cv_vs_external_bar.png" /></p>
+<h3>3.5 Устойчивость к техническому шуму</h3>
+<table>
+<thead>
+<tr>
+<th>Модель</th>
+<th style="text-align: right;">SD повторов при шуме 0.02 (лет)</th>
+<th style="text-align: right;">ICC при шуме 0.02</th>
+<th style="text-align: right;">SD повторов при шуме 0.05 (лет)</th>
+<th style="text-align: right;">ICC при шуме 0.05</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Horvath (2013)</td>
+<td style="text-align: right;">3.16</td>
+<td style="text-align: right;">0.9770</td>
+<td style="text-align: right;">7.32</td>
+<td style="text-align: right;">0.8861</td>
+</tr>
+<tr>
+<td>Hannum (2013)</td>
+<td style="text-align: right;">1.83</td>
+<td style="text-align: right;">0.9916</td>
+<td style="text-align: right;">4.47</td>
+<td style="text-align: right;">0.9521</td>
+</tr>
+<tr>
+<td>CpG ElasticNet</td>
+<td style="text-align: right;">0.87</td>
+<td style="text-align: right;">0.9982</td>
+<td style="text-align: right;">2.22</td>
+<td style="text-align: right;">0.9880</td>
+</tr>
+<tr>
+<td>PC-Ridge (250 PC, без коррекции)</td>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;">0.9999</td>
+<td style="text-align: right;">0.37</td>
+<td style="text-align: right;">0.9992</td>
+</tr>
+<tr>
+<td>PCA + KDM BA_E (top 30 PC, без коррекции)</td>
+<td style="text-align: right;">0.18</td>
+<td style="text-align: right;">0.9999</td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: right;">0.9993</td>
+</tr>
+<tr>
+<td>PCA + KDM BA_E (top 50 PC, коррекция CP)</td>
+<td style="text-align: right;">0.23</td>
+<td style="text-align: right;">0.9999</td>
+<td style="text-align: right;">0.58</td>
+<td style="text-align: right;">0.9992</td>
+</tr>
+</tbody>
+</table>
+<p>При sigma = 0.02 модель PCA + KDM BA_E сохранила почти весь выигрыш PC-часов по подавлению шума. Разброс ее повторов был в 17.4 раза меньше, чем у Horvath 2013, в 10.1 раза меньше, чем у Hannum 2013, и в 4.8 раза меньше, чем у CpG ElasticNet.</p>
+<p><img alt="Рисунок 5. Устойчивость к моделированному техническому шуму Illumina 450K." src="figures/fig4_noise_robustness.png" /></p>
+<p><img alt="Рисунок 6. Накопленная дисперсия, объясненная PCA." src="figures/fig6_pca_variance.png" /></p>
+<h2>4. Обсуждение</h2>
+<p>Комбинация PCA и KDM не является невозможной. Результат зависит от того, какое уравнение KDM используется. BA_EC, который добавляет хронологический возраст и требует положительной оценки s_BA^2, несовместим с ортогональными главными компонентами метилирования при стандартной формуле дисперсии. Отрицательные оценки дисперсии повторялись на всем проверенном диапазоне K и в обоих режимах коррекции клеточного состава. BA_E не включает хронологический возраст как биомаркер, не использует этот член дисперсии и дает работоспособную оценку биологического возраста.</p>
+<p>На независимой когорте BA_E улучшила внешнюю калибровку по сравнению с OLS, Ridge и ElasticNet на тех же главных компонентах. Выигрыш был наибольшим после коррекции клеточного состава, особенно методом EpiDISH RPC. Это согласуется с различием когорт: GSE40279 в среднем старше и обработана в BeadStudio, а GSE87571 моложе, охватывает более широкий возрастной диапазон и нормализована методом SWAN. Регрессия к среднему почти не мешает, когда тестовое распределение совпадает с обучающим, поэтому регрессионные PC-модели были конкурентоспособны во внутренней кросс-валидации. При сдвиге распределения возраста это сжатие становится дорогим.</p>
+<p>Результат не следует понимать как замену CpG-часов, если цель состоит в предсказании хронологического возраста. Неконтролируемый PCA по 50 000 наиболее вариабельным CpG теряет часть сайт-специфического возрастного сигнала, включая сильные одиночные маркеры ELOVL2 и FHL2. На GSE87571 CpG ElasticNet (MAE = 3.44 года) и Horvath 2013 (MAE = 3.90 года) предсказывали хронологический возраст точнее, чем PCA-модели, у которых внешняя MAE составляла примерно от 7.04 до 10.96 года. Практическая область PCA + KDM BA_E - сочетание высокой технической надежности и меньшего калибровочного сжатия при переносе между когортами.</p>
+<p>Ограничения остаются. Во-первых, GSE40279 и GSE87571 содержат хронологический возраст и пол, но не содержат наблюдения смертности, поэтому нельзя проверить, предсказывает ли оценка выживаемость. Во-вторых, стандартную формулу s_BA^2 для BA_EC нужно заменить другой оценкой дисперсии, например по кросс-валидации или иерархическому априорному распределению, прежде чем снова рассматривать BA_EC для главных компонент. В-третьих, различия нормализации между когортами повлияли на оценки CD8T методом Houseman CP, хотя коррекция RPC уменьшила последующую проблему калибровки. В-четвертых, эксперимент с шумом является моделированием технического шума, а не набором физических технических повторов.</p>
+<h2>5. Заключение</h2>
+<p>PCA и метод Klemera-Doubal можно объединить для метилирования ДНК крови, если использовать форму BA_E. Форма BA_EC вырождается на ортогональных главных компонентах, потому что s_BA^2 отрицательна, и оценка схлопывается к хронологическому возрасту. На независимой когорте GSE87571 модель PCA + KDM BA_E была лучше калибрована, чем регрессионные PC-часы: после коррекции EpiDISH RPC ее MAE составила 7.04 года. Она также оставалась намного устойчивее к моделированному техническому шуму, чем Horvath, Hannum и CpG ElasticNet. Прямые CpG-часы по-прежнему точнее предсказывают хронологический возраст. Поскольку данных о смертности не было, вывод о прогнозе продолжительности жизни не делается.</p>
+<h2>Доступность данных и кода</h2>
+<p>Когорты метилирования открыты в NCBI GEO: GSE40279 и GSE87571. Код анализа, таблицы результатов и графики доступны по адресу https://github.com/farulev/pca-klemera-doubal-biological-age. В скриптах сохранены исходные пути Windows завершенного проекта, и перед повторным запуском эти пути нужно изменить. Большие матрицы beta в этом репозитории не распространяются.</p>
+<h2>Раскрытие использования AI</h2>
+<p>Исследование выполнено AI-ассистентом по просьбе Родиона Фарулева. AI-ассистент выполнил расчеты, анализ и написание текста. Соавторы не указаны.</p>
+<h2>Литература</h2>
+<ol>
+<li>Klemera, P., and Doubal, S. (2006). A new approach to the concept and computation of biological age. Mechanisms of Ageing and Development, 127(3), 240-248. https://doi.org/10.1016/j.mad.2005.10.004</li>
+<li>Horvath, S. (2013). DNA methylation age of human tissues and cell types. Genome Biology, 14(10), R115. https://doi.org/10.1186/gb-2013-14-10-r115</li>
+<li>Hannum, G., Guinney, J., Zhao, L., Zhang, L., Hughes, G., Sadda, S., and others (2013). Genome-wide methylation profiles reveal quantitative views of human aging rates. Molecular Cell, 49(2), 359-367. https://doi.org/10.1016/j.molcel.2012.10.016</li>
+<li>Johansson, A., Enroth, S., and Gyllensten, U. (2013). Continuous aging of the human DNA methylome throughout the human lifespan. PLoS ONE, 8(6), e67378. https://doi.org/10.1371/journal.pone.0067378</li>
+<li>Houseman, E. A., Accomando, W. P., Koestler, D. C., Christensen, B. C., Marsit, C. J., Nelson, H. H., and others (2012). DNA methylation arrays as surrogate measures of cell mixture distribution. BMC Bioinformatics, 13, 86. https://doi.org/10.1186/1471-2105-13-86</li>
+<li>Teschendorff, A. E., Breeze, C. E., Zheng, S. C., and Beck, S. (2017). A comparison of reference-based algorithms for correcting cell-type heterogeneity in Epigenome-Wide Association Studies (EpiDISH). BMC Bioinformatics, 18, 105. https://doi.org/10.1186/s12859-017-1511-5</li>
+<li>Higgins-Chen, A. T., Thrush, K. L., Wang, Y., Minteer, C. J., Kuo, P. L., Wang, M., Niimi, P., Sturm, G., and others (2022). A computational solution for bolstering reliability of epigenetic clocks: implications for clinical trials and longitudinal tracking. Nature Aging, 2(7), 644-661. https://doi.org/10.1038/s43587-022-00248-2</li>
+<li>Kwon, D., and Belsky, D. W. (2021). A toolkit for quantification of biological age from blood chemistry and organ function test data: BioAge. GeroScience, 43(6), 2795-2808. https://doi.org/10.1007/s11357-021-00480-5</li>
+</ol></body></html>
