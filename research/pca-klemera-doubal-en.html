@@ -1,38 +1,80 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><style>
-@page { size: A4; margin: 16mm 15mm; }
-body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #1a1a1a; }
-h1 { font-size: 16pt; color: #163a5f; }
-h2 { font-size: 13pt; color: #1f4e79; border-bottom: 1px solid #d0dbe5; }
-h3 { font-size: 11pt; color: #2b5c8f; }
-table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 8pt; }
-th, td { border: 1px solid #cbd5e1; padding: 3px 5px; }
-th { background: #eef4fa; }
-img { max-width: 100%; height: auto; display: block; margin: 8px auto; }
-</style></head><body><h1>Combining principal component analysis and the Klemera-Doubal method for DNA methylation estimates of biological age</h1>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Combining principal component analysis and the Klemera-Doubal method for DNA methylation estimates of biological age | FARULEV</title>
+<meta name="description" content="Open preprint on PCA and the Klemera-Doubal method for blood DNA methylation estimates of biological age.">
+<link rel="canonical" href="https://farulev.com/research/pca-klemera-doubal-en.html">
+<link rel="alternate" hreflang="en" href="https://farulev.com/research/pca-klemera-doubal-en.html">
+<link rel="alternate" hreflang="ru" href="https://farulev.com/research/pca-klemera-doubal-ru.html">
+<link rel="alternate" hreflang="x-default" href="https://farulev.com/research/pca-klemera-doubal-en.html">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FARULEV">
+<meta property="og:title" content="Combining principal component analysis and the Klemera-Doubal method for DNA methylation estimates of biological age | FARULEV">
+<meta property="og:description" content="Open preprint on PCA and the Klemera-Doubal method for blood DNA methylation estimates of biological age.">
+<meta property="og:url" content="https://farulev.com/research/pca-klemera-doubal-en.html">
+<meta property="og:image" content="https://farulev.com/assets/img/og-image.jpg?v=759cbd2135">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Combining principal component analysis and the Klemera-Doubal method for DNA methylation estimates of biological age | FARULEV">
+<meta name="twitter:description" content="Open preprint on PCA and the Klemera-Doubal method for blood DNA methylation estimates of biological age.">
+<link rel="icon" href="/assets/img/favicon.svg?v=508ca19b02" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap&amp;subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261227c">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Combining principal component analysis and the Klemera-Doubal method for DNA methylation estimates of biological age", "datePublished": "2026-12-27", "inLanguage": "en", "author": {"@type": "Person", "name": "Rodion Farulev", "url": "https://farulev.com/"}, "url": "https://farulev.com/research/pca-klemera-doubal-en.html", "isAccessibleForFree": true}</script>
+</head>
+<body class="pub-body">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top solid">
+ <a class="logo" href="/" aria-label="FARULEV home">FARULEV</a>
+ <nav id="nav" class="nav" aria-label="Main"><a href="/#watch">Watch</a><a href="/#listen">Listen</a><a class="nav-shop" href="/shop/">Shop</a><a href="/#subscribe">Subscribe</a><a href="/#book">Book</a><a href="/#gallery">Gallery</a><a href="/#events">Events</a><a href="/#about">About</a><a href="/#research">Research</a><a class="nav-pub on" aria-current="page" href="/research/">Publications</a><a href="/terhon/">Terhon</a><a href="/#contact">Contact</a><div class="nsoc"><a href="https://www.youtube.com/@CyberFarulev" rel="me noopener" target="_blank" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://www.instagram.com/cyberfarulev/" rel="me noopener" target="_blank" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a><a href="https://www.facebook.com/celle0n" rel="me noopener" target="_blank" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.7c0-.9.3-1.5 1.5-1.5h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.3H8v3h2.6V21" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a href="https://x.com/farulevcello" rel="me noopener" target="_blank" aria-label="X" title="X"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="1.8"/></svg></a><a href="https://t.me/farulev" rel="me noopener" target="_blank" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24"><path d="M3 11.5L20.5 4.5 17.5 19.5 11.5 15.5 9.5 19 9 14 17 7.5 7.5 13z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a><a href="https://soundcloud.com/farulev" rel="me noopener" target="_blank" aria-label="SoundCloud" title="SoundCloud"><svg viewBox="0 0 24 24"><path d="M9 16V9.8A3.3 3.3 0 0 1 15.2 9 3.6 3.6 0 0 1 22 12.4V16M9 16H22M3 16h1.2M5.4 16h1.2M7.6 16h1.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a><a href="https://github.com/farulev" rel="me noopener" target="_blank" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5m12 4.5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a><a href="https://vk.com/farulev" rel="me noopener" target="_blank" aria-label="VK" title="VK"><svg viewBox="0 0 24 24"><text x="12" y="16.5" text-anchor="middle" font-size="9" font-weight="700" font-family="system-ui,Arial,sans-serif" fill="currentColor">VK</text></svg></a><a href="https://www.linkedin.com/in/celleon/" rel="me noopener" target="_blank" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 10.5V17M8 7.5v.2M12 17v-4.2c0-1.3.8-2.1 2-2.1s2 .8 2 2.1V17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></div></nav>
+ <div class="hr"><div class="hsoc"><a href="https://www.youtube.com/@CyberFarulev" rel="me noopener" target="_blank" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://www.instagram.com/cyberfarulev/" rel="me noopener" target="_blank" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a><a href="https://www.facebook.com/celle0n" rel="me noopener" target="_blank" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.7c0-.9.3-1.5 1.5-1.5h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.3H8v3h2.6V21" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a href="https://x.com/farulevcello" rel="me noopener" target="_blank" aria-label="X" title="X"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="1.8"/></svg></a><a href="https://t.me/farulev" rel="me noopener" target="_blank" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24"><path d="M3 11.5L20.5 4.5 17.5 19.5 11.5 15.5 9.5 19 9 14 17 7.5 7.5 13z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a><a href="https://soundcloud.com/farulev" rel="me noopener" target="_blank" aria-label="SoundCloud" title="SoundCloud"><svg viewBox="0 0 24 24"><path d="M9 16V9.8A3.3 3.3 0 0 1 15.2 9 3.6 3.6 0 0 1 22 12.4V16M9 16H22M3 16h1.2M5.4 16h1.2M7.6 16h1.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></div><a class="hshop" href="/shop/" aria-label="Shop" title="Shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8h11l1 12.5H5.5L6.5 8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Shop</span></a><nav class="langs" aria-label="Language"><details class="lang-dd"><summary aria-label="Language">EN</summary><div class="lang-dd-list"><a class="lang on" aria-current="page" href="/research/pca-klemera-doubal-en.html" hreflang="en" lang="en">EN</a><a class="lang" href="/research/pca-klemera-doubal-ru.html" hreflang="ru" lang="ru">RU</a><a class="lang" href="/research/pca-klemera-doubal-en.html" hreflang="zh-CN" lang="zh-CN">中文</a><a class="lang" href="/research/pca-klemera-doubal-en.html" hreflang="ko" lang="ko">한국어</a></div></details><span class="lang-inline"><a class="lang on" aria-current="page" href="/research/pca-klemera-doubal-en.html" hreflang="en" lang="en">EN</a><a class="lang" href="/research/pca-klemera-doubal-ru.html" hreflang="ru" lang="ru">RU</a><a class="lang" href="/research/pca-klemera-doubal-en.html" hreflang="zh-CN" lang="zh-CN">中文</a><a class="lang" href="/research/pca-klemera-doubal-en.html" hreflang="ko" lang="ko">한국어</a></span></nav><a class="btn acc sm hbook" href="/#book">Book</a>
+ <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button></div>
+</header>
+<main id="main">
+<article class="pub-article">
+ <header class="shop-hero pub-hero"><div class="wrap pub-article-head">
+  <a class="shop-back" href="/research/">All publications</a>
+  <p class="pub-meta"><span>Preprint</span><span>Science</span><time datetime="2026-12-27">27 December 2026</time></p>
+  <h1>Combining principal component analysis and the Klemera-Doubal method for DNA methylation estimates of biological age</h1>
+  <p class="pub-by">Rodion Farulev</p>
+  <div class="pub-toolbar">
+   <div class="pub-lang-switch"><a class="pub-lang on" href="/research/pca-klemera-doubal-en.html">English</a><a class="pub-lang" href="/research/pca-klemera-doubal-ru.html">Russian</a></div>
+   <div class="pub-actions"><a class="btn sm" href="/research/PCA_Klemera_Doubal_article_en.pdf">PDF</a><a class="btn sm" href="https://github.com/farulev/pca-klemera-doubal-biological-age" target="_blank" rel="noopener">Code and results</a></div>
+  </div>
+ </div></header>
+ <div class="wrap pub-read">
+  <nav class="pub-toc" aria-label="Contents"><p>Contents</p><ul><li><a href="#abstract">Abstract</a></li><li><a href="#1-introduction">1. Introduction</a></li><li><a href="#2-methods">2. Methods</a></li><li><a href="#3-results">3. Results</a></li><li><a href="#4-discussion">4. Discussion</a></li><li><a href="#5-conclusion">5. Conclusion</a></li><li><a href="#data-and-code-availability">Data and code availability</a></li><li><a href="#ai-disclosure">AI disclosure</a></li><li><a href="#references">References</a></li></ul></nav>
+  <div class="pub-prose">
+
 <p><strong>Project:</strong> Rodion Farulev</p>
 <p><strong>Conduct of the study:</strong> The calculations, analysis, and text were prepared by an AI assistant at the request of Rodion Farulev, using public NCBI GEO data. This manuscript is an open preprint. It has not been peer reviewed.</p>
 <p><strong>Date:</strong> 27 December 2026</p>
 <p><strong>Data:</strong> GSE40279 (Hannum et al., 2013; n = 656, training cohort) and GSE87571 (Johansson et al., 2013; n = 729, independent external validation)</p>
-<p><strong>Code and results:</strong> https://github.com/farulev/pca-klemera-doubal-biological-age</p>
-<h2>Abstract</h2>
+<p><strong>Code and results:</strong> <a href="https://github.com/farulev/pca-klemera-doubal-biological-age" target="_blank" rel="noopener">https://github.com/farulev/pca-klemera-doubal-biological-age</a></p>
+<h2 id="abstract">Abstract</h2>
 <p>Principal component (PC) epigenetic clocks reduce technical noise by replacing individual CpG sites with principal components of DNA methylation. Those components are usually combined by ordinary or regularized regression against chronological age. The Klemera-Doubal method (KDM) is an alternative aggregator that was developed for clinical biomarkers and uses reverse regression of each biomarker on chronological age. This study tested whether PCA and KDM can be combined on Illumina HumanMethylation450 blood methylation, and whether that combination is mathematically invalid.</p>
 <p>Models were trained on GSE40279 (n = 656, ages 19-101) and evaluated on the independent cohort GSE87571 (n = 729, ages 14-94). The chronological-age form of KDM, BA_EC, degenerated on orthogonal methylation principal components: the estimated biological-age variance s_BA^2 was negative for every tested number of components from K = 5 to K = 250, both before and after blood-cell adjustment (range -699 to -148). Under the constraint s_BA^2 &gt; 0, BA_EC collapsed to chronological age. The form without chronological age, BA_E, remained usable. On GSE87571, PCA + KDM BA_E was better calibrated than regression PC clocks. After robust partial correlation (RPC) cell adjustment, PCA + KDM BA_E with K = 50 had MAE = 7.04 years, R^2 = 0.816 and calibration slope = 0.902, compared with MAE = 15.36 years for PC-Ridge and MAE = 11.82 years for PC-OLS on the same 50 components. Direct CpG clocks were still more accurate for chronological age (CpG ElasticNet MAE = 3.44 years; Horvath 2013 MAE = 3.90 years). At simulated technical noise of sigma = 0.02, the replicate spread of PCA + KDM BA_E (K = 30, unadjusted) was 0.18 years (ICC = 0.9999), compared with 3.16 years for Horvath 2013. Neither public dataset contains mortality follow-up, so prediction of lifespan was not tested.</p>
 <p><strong>Keywords:</strong> biological age, DNA methylation, principal component analysis, Klemera-Doubal method, epigenetic clock, cell composition</p>
-<h2>1. Introduction</h2>
+<h2 id="1-introduction">1. Introduction</h2>
 <p>DNA methylation at CpG sites changes systematically with age and is widely used to estimate biological age. Horvath (2013) trained a multi-tissue clock on 353 CpG sites. Hannum et al. (2013) trained a blood clock on 71 CpG sites. These clocks predict chronological age accurately, but technical variation between array measurements can move the estimated age by years, which limits longitudinal use.</p>
 <p>Higgins-Chen et al. (2022) addressed that problem with PC clocks. Methylation profiles are compressed by principal component analysis, and the components are then regressed on chronological age. Averaging across many CpGs suppresses technical noise and raises test-retest reliability. The regression step, however, shrinks predictions toward the mean of the training cohort. When a model trained on an older cohort is applied to a younger and wider cohort, that shrinkage produces a systematic age shift and a calibration slope well below 1.</p>
 <p>Klemera and Doubal (2006) proposed a different way to combine biomarkers into a biological-age estimate. Instead of regressing age on the biomarkers, KDM regresses each biomarker on chronological age and combines the inverse predictions. The version without chronological age as an extra term is BA_E. The version that also includes chronological age is BA_EC, and it depends on an estimated variance of biological age, s_BA^2. If that variance estimate is not positive, BA_EC is not usable in its standard form.</p>
 <p>The question examined here is whether PCA and KDM can be combined for DNA methylation, or whether the combination is impossible. The analysis separates the two KDM regimes, compares them with PC regression clocks and with published CpG clocks, and evaluates external calibration, cell-composition adjustment, and technical-noise reliability. It does not claim that a PCA + KDM estimate is a better predictor of mortality, because the public cohorts used here do not include mortality outcomes.</p>
-<h2>2. Methods</h2>
-<h3>2.1 Cohorts</h3>
+<h2 id="2-methods">2. Methods</h2>
+<h3 id="21-cohorts">2.1 Cohorts</h3>
 <p>The training cohort was GSE40279 (Hannum et al., 2013): whole blood, Illumina Infinium HumanMethylation450, processed in BeadStudio. All 656 samples had a valid age, from 19 to 101 years, with mean 64.04 and standard deviation 14.73 years. The matrix contained 473,034 CpG sites. Known age markers were recovered in this cohort, including cg16867657 (ELOVL2, r = +0.8585), cg06639320 (FHL2, r = +0.7471), cg24724428 (ELOVL2, r = +0.7446) and cg10501210 (MIR29B2CHG, r = -0.7260).</p>
 <p>The external validation cohort was GSE87571 (Johansson et al., 2013): whole blood, Illumina 450K, normalized by SWAN in minfi. Of 732 samples, 729 had a valid age, from 14 to 94 years, with mean 47.40 years.</p>
-<h3>2.2 Feature selection and leakage control</h3>
+<h3 id="22-feature-selection-and-leakage-control">2.2 Feature selection and leakage control</h3>
 <p>PCA used the 50,000 most variable CpGs with no missing values in GSE40279. This selection did not use age. All 50,000 CpGs, and all 744 reference CpGs used by EpiDISH, Horvath and Hannum, were present in GSE87571. Missing values in GSE87571 (0.40% of entries) were imputed with the corresponding training-cohort means from GSE40279. In the 5-fold cross-validation on GSE40279, centering, cell-composition correction, PCA, component selection and model fitting were performed inside each training fold.</p>
-<h3>2.3 Blood cell composition</h3>
+<h3 id="23-blood-cell-composition">2.3 Blood cell composition</h3>
 <p>Cell proportions were estimated with the EpiDISH reference matrix centDHSbloodDMC.m (333 CpGs and 7 leukocyte types: B, NK, CD4T, CD8T, Mono, Neutro and Eosino). The overlap was 326 of 333 CpGs in both cohorts. Two algorithms were compared: Houseman constrained projection (CP; Houseman et al., 2012), which solves a quadratic program with non-negative weights whose sum is at most 1, and EpiDISH robust partial correlations (RPC; Teschendorff et al., 2017), which uses a Huber M-estimator, sets negative weights to zero and normalizes the weights to sum to 1.</p>
 <p>For cell adjustment, each CpG in GSE40279 was regressed on six cell proportions (B, NK, CD4T, CD8T, Mono and Neutro). Eosino was omitted to avoid multicollinearity. The predicted cell contribution was subtracted from both cohorts, using only the coefficients estimated in the training cohort.</p>
-<h3>2.4 Models</h3>
+<h3 id="24-models">2.4 Models</h3>
 <p>The comparison included:</p>
 <ul>
 <li>Published clocks: Horvath (2013), using 353 of 353 CpGs and the standard adult transformation with adult age 20 and intercept 0.695507258, and Hannum (2013), using 71 of 71 CpGs. Hannum is in-sample on GSE40279 and external on GSE87571.</li>
@@ -40,14 +82,14 @@ img { max-width: 100%; height: auto; display: block; margin: 8px auto; }
 <li>PC clocks in the sense of Higgins-Chen et al. (2022): PCA followed by PC-OLS, PC-Ridge (RidgeCV) or PC-ElasticNet (ElasticNetCV).</li>
 <li>PCA + KDM, implemented from the formulas of Klemera and Doubal (2006), matching the BioAge implementation (Kwon and Belsky, 2021), for BA_E, the characteristic correlation r_char, s_BA^2 and BA_EC. The number of leading components was K in {5, 10, 15, 20, 30, 50, 75, 100, 150, 200, 250}. Components were also selected by absolute correlation thresholds |r| &gt;= 0.20, 0.15 and 0.10.</li>
 </ul>
-<h3>2.5 Technical noise</h3>
+<h3 id="25-technical-noise">2.5 Technical noise</h3>
 <p>To test the reliability motivation of PC clocks, Gaussian noise was added to the GSE87571 beta matrix at sigma in {0.01, 0.02, 0.03, 0.05}, with clipping to [0, 1] and 15 Monte Carlo replicates per sample. Reliability was summarized by the standard deviation of predicted age across replicates and by the intraclass correlation coefficient (ICC).</p>
-<h3>2.6 Metrics</h3>
+<h3 id="26-metrics">2.6 Metrics</h3>
 <p>Accuracy was measured by Pearson correlation (r), mean absolute error (MAE), root mean square error (RMSE) and R^2. The reported slope is the calibration slope of predicted biological age against chronological age, as stored in the result tables. Bias is the mean of predicted age minus chronological age.</p>
-<h2>3. Results</h2>
-<h3>3.1 Cell composition</h3>
+<h2 id="3-results">3. Results</h2>
+<h3 id="31-cell-composition">3.1 Cell composition</h3>
 <p>Houseman CP and EpiDISH RPC were highly concordant and recovered known immunosenescence patterns: the B-cell fraction declined with age (r = -0.252 in GSE40279; r = -0.265 in GSE87571), CD4T declined (r = -0.183 and -0.333), and monocytes increased (r = +0.371 and +0.154).</p>
-<table>
+<div class="pub-table"><table>
 <thead>
 <tr>
 <th>Cell type</th>
@@ -124,12 +166,12 @@ img { max-width: 100%; height: auto; display: block; margin: 8px auto; }
 <td style="text-align: right;">-0.008</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>In GSE87571, Houseman CP estimated the mean CD8T fraction as 0.004, whereas EpiDISH RPC estimated 0.062, the same value as in GSE40279. This difference is consistent with the later result that RPC-based adjustment gave better external calibration than CP-based adjustment.</p>
-<p><img alt="Figure 1. Blood cell deconvolution by Houseman CP and EpiDISH RPC." src="figures/fig1_cell_deconvolution_cp_vs_rpc.png" /></p>
-<h3>3.2 Internal cross-validation</h3>
+<figure class="pub-fig"><img alt="Figure 1. Blood cell deconvolution by Houseman CP and EpiDISH RPC." src="figures/fig1_cell_deconvolution_cp_vs_rpc.png" /><figcaption>Figure 1. Blood cell deconvolution by Houseman CP and EpiDISH RPC.</figcaption></figure>
+<h3 id="32-internal-cross-validation">3.2 Internal cross-validation</h3>
 <p>In 5-fold cross-validation on GSE40279, training and test folds have the same mean age, 64.0 years. Regularized regression then has a small RMSE advantage because predictions are shrunk toward the mean, while PCA + KDM BA_E keeps a higher calibration slope, about 0.75-0.83 versus 0.58-0.60 for the PC regression clocks.</p>
-<table>
+<div class="pub-table"><table>
 <thead>
 <tr>
 <th>Regime</th>
@@ -242,13 +284,13 @@ img { max-width: 100%; height: auto; display: block; margin: 8px auto; }
 <td style="text-align: right;">0.716</td>
 </tr>
 </tbody>
-</table>
-<h3>3.3 Degeneration of BA_EC</h3>
+</table></div>
+<h3 id="33-degeneration-of-ba-ec">3.3 Degeneration of BA_EC</h3>
 <p>Across K from 5 to 250, and both without cell adjustment and after Houseman CP adjustment, the raw estimate of s_BA^2 was negative, from -699 to -148. The characteristic correlations of individual principal components with age were moderate, r_char = 0.09-0.34. In that setting the noise correction in the BA_EC variance formula exceeds the observed variance of BA_E around chronological age, so s_BA^2 becomes negative. When the implementation enforces s_BA^2 &gt; 0, BA_EC collapses to chronological age, with r = 1.0000 and MAE = 0.00 years. This explains why a direct application of standard KDM implementations, including BioAge in BA_EC mode, fails on methylation principal components.</p>
 <p>BA_E does not use that variance correction and does not collapse.</p>
-<h3>3.4 External validation</h3>
+<h3 id="34-external-validation">3.4 External validation</h3>
 <p>Transfer to GSE87571 changes the age distribution and the normalization protocol. Under that shift, PCA + KDM BA_E had lower MAE and a calibration slope closer to 1 than the regression PC models.</p>
-<table>
+<div class="pub-table"><table>
 <thead>
 <tr>
 <th>Regime</th>
@@ -344,13 +386,13 @@ img { max-width: 100%; height: auto; display: block; margin: 8px auto; }
 </tr>
 <tr>
 <td>Unadjusted</td>
-<td>PCA + KDM BA_E (</td>
-<td style="text-align: right;">r</td>
-<td style="text-align: right;">&gt;= 0.15)</td>
+<td>PCA + KDM BA_E (|r| &gt;= 0.15)</td>
 <td style="text-align: right;">0.8811</td>
 <td style="text-align: right;">8.12</td>
 <td style="text-align: right;">10.04</td>
 <td style="text-align: right;">0.770</td>
+<td style="text-align: right;">0.705</td>
+<td style="text-align: right;">-0.07</td>
 </tr>
 <tr>
 <td>Houseman CP</td>
@@ -433,16 +475,16 @@ img { max-width: 100%; height: auto; display: block; margin: 8px auto; }
 <td style="text-align: right;">+2.80</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Without cell adjustment, PCA + KDM BA_E with K = 75 reached MAE = 8.01 years, R^2 = 0.795 and slope = 0.737, compared with MAE = 10.96 years for PC-Ridge, 10.97 years for PC-ElasticNet and 11.47 years for PC-OLS with K = 30.</p>
 <p>After Houseman CP adjustment, PCA + KDM BA_E with K = 50 reached MAE = 8.91 years, R^2 = 0.732 and slope = 0.862, compared with 16.52 years for PC-Ridge and 13.94 years for PC-OLS with K = 30.</p>
 <p>After EpiDISH RPC adjustment, PCA + KDM BA_E with K = 50 reached MAE = 7.04 years, r = 0.913, R^2 = 0.816 and slope = 0.902, compared with 15.36 years for PC-Ridge and 11.82 years for PC-OLS on the same 50 components.</p>
 <p>The regression PC models had external biases of about +9.2 to +13.8 years. This is the expected consequence of shrinkage toward the older training mean of 64.0 years when the external cohort has mean age 47.4 years. BA_E uses reverse regression of each component on chronological age and a normalization by the sum of squared slopes over residual variances, which reduces that calibration shrinkage.</p>
-<p><img alt="Figure 2. External validation on GSE87571." src="figures/fig2_external_scatter_comparison.png" /></p>
-<p><img alt="Figure 3. PCA + KDM BA_E and PC-OLS across the number of components, and degeneration of s_BA^2." src="figures/fig3_kdm_vs_ols_k_sweep.png" /></p>
-<p><img alt="Figure 4. Internal cross-validation compared with external validation." src="figures/fig5_cv_vs_external_bar.png" /></p>
-<h3>3.5 Technical-noise reliability</h3>
-<table>
+<figure class="pub-fig"><img alt="Figure 2. External validation on GSE87571." src="figures/fig2_external_scatter_comparison.png" /><figcaption>Figure 2. External validation on GSE87571.</figcaption></figure>
+<figure class="pub-fig"><img alt="Figure 3. PCA + KDM BA_E and PC-OLS across the number of components, and degeneration of s_BA^2." src="figures/fig3_kdm_vs_ols_k_sweep.png" /><figcaption>Figure 3. PCA + KDM BA_E and PC-OLS across the number of components, and degeneration of s_BA^2.</figcaption></figure>
+<figure class="pub-fig"><img alt="Figure 4. Internal cross-validation compared with external validation." src="figures/fig5_cv_vs_external_bar.png" /><figcaption>Figure 4. Internal cross-validation compared with external validation.</figcaption></figure>
+<h3 id="35-technical-noise-reliability">3.5 Technical-noise reliability</h3>
+<div class="pub-table"><table>
 <thead>
 <tr>
 <th>Model</th>
@@ -496,29 +538,50 @@ img { max-width: 100%; height: auto; display: block; margin: 8px auto; }
 <td style="text-align: right;">0.9992</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>At sigma = 0.02, PCA + KDM BA_E retained nearly all of the noise suppression of PC clocks. Its replicate spread was 17.4 times smaller than that of Horvath 2013, 10.1 times smaller than that of Hannum 2013, and 4.8 times smaller than that of CpG ElasticNet.</p>
-<p><img alt="Figure 5. Reliability under simulated Illumina 450K technical noise." src="figures/fig4_noise_robustness.png" /></p>
-<p><img alt="Figure 6. Cumulative variance explained by PCA." src="figures/fig6_pca_variance.png" /></p>
-<h2>4. Discussion</h2>
+<figure class="pub-fig"><img alt="Figure 5. Reliability under simulated Illumina 450K technical noise." src="figures/fig4_noise_robustness.png" /><figcaption>Figure 5. Reliability under simulated Illumina 450K technical noise.</figcaption></figure>
+<figure class="pub-fig"><img alt="Figure 6. Cumulative variance explained by PCA." src="figures/fig6_pca_variance.png" /><figcaption>Figure 6. Cumulative variance explained by PCA.</figcaption></figure>
+<h2 id="4-discussion">4. Discussion</h2>
 <p>The combination of PCA and KDM is not impossible. It depends on which KDM equation is used. BA_EC, which adds chronological age and requires a positive estimate of s_BA^2, is not compatible with orthogonal methylation principal components under the standard variance formula. The negative variance estimates were consistent across the tested range of K and across cell-adjustment settings. BA_E, which does not include chronological age as a biomarker, does not use that variance term and produces a usable biological-age estimate.</p>
 <p>On the independent cohort, BA_E improved external calibration relative to OLS, Ridge and ElasticNet applied to the same principal components. The gain was largest after cell adjustment, especially with EpiDISH RPC. That pattern fits the difference between the cohorts: GSE40279 is older on average and was processed in BeadStudio, while GSE87571 is younger, spans a wider age range, and was normalized by SWAN. Regression to the mean is harmless when the test distribution matches the training distribution, which is why PC regression was competitive in internal cross-validation. It becomes costly when the age distribution shifts.</p>
 <p>The result should not be read as a replacement for CpG clocks when the target is chronological age. Unsupervised PCA on the 50,000 most variable CpGs discards some site-specific age signal, including strong individual markers such as ELOVL2 and FHL2. On GSE87571, CpG ElasticNet (MAE = 3.44 years) and Horvath 2013 (MAE = 3.90 years) predicted chronological age more accurately than the PCA models, whose external MAE values were about 7.04 to 10.96 years. The practical niche of PCA + KDM BA_E is the combination of high technical reliability and reduced calibration shrinkage across cohorts.</p>
 <p>Several limitations remain. First, GSE40279 and GSE87571 contain chronological age and sex, but not mortality follow-up, so this study cannot test whether the estimate predicts survival. Second, the standard s_BA^2 formula for BA_EC would need a different variance estimator, for example from cross-validation or a hierarchical prior, before BA_EC could be reconsidered for principal components. Third, normalization differences between the cohorts affected Houseman CP estimates of CD8T, although RPC adjustment reduced the downstream calibration problem. Fourth, the noise experiment is a simulation of technical noise, not a set of physical technical replicates.</p>
-<h2>5. Conclusion</h2>
+<h2 id="5-conclusion">5. Conclusion</h2>
 <p>PCA and the Klemera-Doubal method can be combined for blood DNA methylation if the BA_E form of KDM is used. The BA_EC form degenerates on orthogonal principal components because s_BA^2 is negative, and the estimate collapses to chronological age. On the independent cohort GSE87571, PCA + KDM BA_E was better calibrated than regression PC clocks, with MAE = 7.04 years after EpiDISH RPC adjustment, and it remained much more stable under simulated technical noise than Horvath, Hannum and CpG ElasticNet. Direct CpG clocks remain more accurate for chronological age. Because mortality data were unavailable, no conclusion is drawn about prediction of lifespan.</p>
-<h2>Data and code availability</h2>
-<p>The methylation cohorts are public in NCBI GEO: GSE40279 and GSE87571. The analysis code, result tables and figures are available at https://github.com/farulev/pca-klemera-doubal-biological-age. The scripts retain the original Windows paths of the completed project and need those paths adjusted before rerunning. Large beta matrices are not redistributed in that repository.</p>
-<h2>AI disclosure</h2>
+<h2 id="data-and-code-availability">Data and code availability</h2>
+<p>The methylation cohorts are public in NCBI GEO: GSE40279 and GSE87571. The analysis code, result tables and figures are available at <a href="https://github.com/farulev/pca-klemera-doubal-biological-age" target="_blank" rel="noopener">https://github.com/farulev/pca-klemera-doubal-biological-age</a>. The scripts retain the original Windows paths of the completed project and need those paths adjusted before rerunning. Large beta matrices are not redistributed in that repository.</p>
+<h2 id="ai-disclosure">AI disclosure</h2>
 <p>The study was carried out by an AI assistant at the request of Rodion Farulev. The AI assistant performed the calculations, the analysis and the writing. No coauthors are listed.</p>
-<h2>References</h2>
+<h2 id="references">References</h2>
 <ol>
-<li>Klemera, P., and Doubal, S. (2006). A new approach to the concept and computation of biological age. Mechanisms of Ageing and Development, 127(3), 240-248. https://doi.org/10.1016/j.mad.2005.10.004</li>
-<li>Horvath, S. (2013). DNA methylation age of human tissues and cell types. Genome Biology, 14(10), R115. https://doi.org/10.1186/gb-2013-14-10-r115</li>
-<li>Hannum, G., Guinney, J., Zhao, L., Zhang, L., Hughes, G., Sadda, S., and others (2013). Genome-wide methylation profiles reveal quantitative views of human aging rates. Molecular Cell, 49(2), 359-367. https://doi.org/10.1016/j.molcel.2012.10.016</li>
-<li>Johansson, A., Enroth, S., and Gyllensten, U. (2013). Continuous aging of the human DNA methylome throughout the human lifespan. PLoS ONE, 8(6), e67378. https://doi.org/10.1371/journal.pone.0067378</li>
-<li>Houseman, E. A., Accomando, W. P., Koestler, D. C., Christensen, B. C., Marsit, C. J., Nelson, H. H., and others (2012). DNA methylation arrays as surrogate measures of cell mixture distribution. BMC Bioinformatics, 13, 86. https://doi.org/10.1186/1471-2105-13-86</li>
-<li>Teschendorff, A. E., Breeze, C. E., Zheng, S. C., and Beck, S. (2017). A comparison of reference-based algorithms for correcting cell-type heterogeneity in Epigenome-Wide Association Studies (EpiDISH). BMC Bioinformatics, 18, 105. https://doi.org/10.1186/s12859-017-1511-5</li>
-<li>Higgins-Chen, A. T., Thrush, K. L., Wang, Y., Minteer, C. J., Kuo, P. L., Wang, M., Niimi, P., Sturm, G., and others (2022). A computational solution for bolstering reliability of epigenetic clocks: implications for clinical trials and longitudinal tracking. Nature Aging, 2(7), 644-661. https://doi.org/10.1038/s43587-022-00248-2</li>
-<li>Kwon, D., and Belsky, D. W. (2021). A toolkit for quantification of biological age from blood chemistry and organ function test data: BioAge. GeroScience, 43(6), 2795-2808. https://doi.org/10.1007/s11357-021-00480-5</li>
-</ol></body></html>
+<li>Klemera, P., and Doubal, S. (2006). A new approach to the concept and computation of biological age. Mechanisms of Ageing and Development, 127(3), 240-248. <a href="https://doi.org/10.1016/j.mad.2005.10.004" target="_blank" rel="noopener">https://doi.org/10.1016/j.mad.2005.10.004</a></li>
+<li>Horvath, S. (2013). DNA methylation age of human tissues and cell types. Genome Biology, 14(10), R115. <a href="https://doi.org/10.1186/gb-2013-14-10-r115" target="_blank" rel="noopener">https://doi.org/10.1186/gb-2013-14-10-r115</a></li>
+<li>Hannum, G., Guinney, J., Zhao, L., Zhang, L., Hughes, G., Sadda, S., and others (2013). Genome-wide methylation profiles reveal quantitative views of human aging rates. Molecular Cell, 49(2), 359-367. <a href="https://doi.org/10.1016/j.molcel.2012.10.016" target="_blank" rel="noopener">https://doi.org/10.1016/j.molcel.2012.10.016</a></li>
+<li>Johansson, A., Enroth, S., and Gyllensten, U. (2013). Continuous aging of the human DNA methylome throughout the human lifespan. PLoS ONE, 8(6), e67378. <a href="https://doi.org/10.1371/journal.pone.0067378" target="_blank" rel="noopener">https://doi.org/10.1371/journal.pone.0067378</a></li>
+<li>Houseman, E. A., Accomando, W. P., Koestler, D. C., Christensen, B. C., Marsit, C. J., Nelson, H. H., and others (2012). DNA methylation arrays as surrogate measures of cell mixture distribution. BMC Bioinformatics, 13, 86. <a href="https://doi.org/10.1186/1471-2105-13-86" target="_blank" rel="noopener">https://doi.org/10.1186/1471-2105-13-86</a></li>
+<li>Teschendorff, A. E., Breeze, C. E., Zheng, S. C., and Beck, S. (2017). A comparison of reference-based algorithms for correcting cell-type heterogeneity in Epigenome-Wide Association Studies (EpiDISH). BMC Bioinformatics, 18, 105. <a href="https://doi.org/10.1186/s12859-017-1511-5" target="_blank" rel="noopener">https://doi.org/10.1186/s12859-017-1511-5</a></li>
+<li>Higgins-Chen, A. T., Thrush, K. L., Wang, Y., Minteer, C. J., Kuo, P. L., Wang, M., Niimi, P., Sturm, G., and others (2022). A computational solution for bolstering reliability of epigenetic clocks: implications for clinical trials and longitudinal tracking. Nature Aging, 2(7), 644-661. <a href="https://doi.org/10.1038/s43587-022-00248-2" target="_blank" rel="noopener">https://doi.org/10.1038/s43587-022-00248-2</a></li>
+<li>Kwon, D., and Belsky, D. W. (2021). A toolkit for quantification of biological age from blood chemistry and organ function test data: BioAge. GeroScience, 43(6), 2795-2808. <a href="https://doi.org/10.1007/s11357-021-00480-5" target="_blank" rel="noopener">https://doi.org/10.1007/s11357-021-00480-5</a></li>
+</ol>
+  </div>
+ </div>
+</article>
+</main>
+<footer id="footer"><div class="wrap">
+ <div class="fgrid only-soc">
+  <div class="fsoc"><p class="kicker">Social</p><div class="social"><a href="https://www.youtube.com/@CyberFarulev" rel="me noopener" target="_blank" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://www.instagram.com/cyberfarulev/" rel="me noopener" target="_blank" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a><a href="https://www.facebook.com/celle0n" rel="me noopener" target="_blank" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.7c0-.9.3-1.5 1.5-1.5h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.3H8v3h2.6V21" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a href="https://x.com/farulevcello" rel="me noopener" target="_blank" aria-label="X" title="X"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="1.8"/></svg></a><a href="https://t.me/farulev" rel="me noopener" target="_blank" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24"><path d="M3 11.5L20.5 4.5 17.5 19.5 11.5 15.5 9.5 19 9 14 17 7.5 7.5 13z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a><a href="https://soundcloud.com/farulev" rel="me noopener" target="_blank" aria-label="SoundCloud" title="SoundCloud"><svg viewBox="0 0 24 24"><path d="M9 16V9.8A3.3 3.3 0 0 1 15.2 9 3.6 3.6 0 0 1 22 12.4V16M9 16H22M3 16h1.2M5.4 16h1.2M7.6 16h1.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a><a href="https://github.com/farulev" rel="me noopener" target="_blank" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5m12 4.5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a><a href="https://vk.com/farulev" rel="me noopener" target="_blank" aria-label="VK" title="VK"><svg viewBox="0 0 24 24"><text x="12" y="16.5" text-anchor="middle" font-size="9" font-weight="700" font-family="system-ui,Arial,sans-serif" fill="currentColor">VK</text></svg></a><a href="https://www.linkedin.com/in/celleon/" rel="me noopener" target="_blank" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 10.5V17M8 7.5v.2M12 17v-4.2c0-1.3.8-2.1 2-2.1s2 .8 2 2.1V17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></div></div>
+ </div>
+ <div class="fbot">
+  <div class="logo">FARULEV</div>
+  <p class="fcontact"><a href="mailto:rodionfarulev@gmail.com">Email</a><a href="https://t.me/farulevbot" target="_blank" rel="noopener">Telegram</a><a href="https://wa.me/message/OKL5R6RD77RZG1" target="_blank" rel="noopener">WhatsApp</a></p>
+  <a class="btn sm" href="/#book">Book</a>
+  <p>Based in Seoul, South Korea &middot; performing internationally &middot; &copy; 2026 Rodion Farulev</p>
+  <p class="official">Official profiles are only the ones listed on this page. FARULEV never asks fans for money or personal data in private messages.</p>
+ </div>
+</div></footer>
+<div class="mbar"><a href="/#book" class="acc" aria-label="Book"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="ml">Book</span></a><a href="https://t.me/farulevbot" target="_blank" rel="noopener" class="" aria-label="Telegram"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5L20.5 4.5 17.5 19.5 11.5 15.5 9.5 19 9 14 17 7.5 7.5 13z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="ml">TG</span></a><a href="https://wa.me/message/OKL5R6RD77RZG1" target="_blank" rel="noopener" class="" aria-label="WhatsApp"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1.2-3.2A8 8 0 1 1 19 12a8 8 0 0 1-11.2 7.3L5 19z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.2 9.8c.2-.5.3-.8.8-.8h.6c.2 0 .4.2.5.5l.5 1.2c.1.3 0 .5-.2.7l-.5.5c.4.8 1.2 1.6 2 2l.5-.5c.2-.2.5-.3.7-.2l1.2.5c.3.1.5.3.5.5v.6c0 .5-.3.6-.8.8A6 6 0 0 1 9.2 9.8z" fill="currentColor"/></svg></span><span class="ml">WA</span></a><a href="mailto:rodionfarulev@gmail.com" class="" aria-label="Email"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span class="ml">Mail</span></a></div>
+<script src="/assets/js/main.js?v=20261224a" defer></script>
+<script src="/assets/js/publications.js?v=20261227a" defer></script>
+</body>
+</html>
