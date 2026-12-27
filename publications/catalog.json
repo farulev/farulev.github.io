@@ -1,0 +1,30 @@
+{
+  "articles": [
+    {
+      "slug": "pca-klemera-doubal",
+      "date": "2026-12-27",
+      "topic": "science",
+      "kind": "preprint",
+      "featured": true,
+      "cover": "/research/figures/fig2_external_scatter_comparison.png",
+      "code": "https://github.com/farulev/pca-klemera-doubal-biological-age",
+      "defaultLang": "en",
+      "langs": {
+        "en": {
+          "title": "Combining principal component analysis and the Klemera-Doubal method for DNA methylation estimates of biological age",
+          "dek": "Open preprint on PCA and the Klemera-Doubal method for blood DNA methylation estimates of biological age.",
+          "source": "publications/sources/pca-klemera-doubal/en.html",
+          "path": "/research/pca-klemera-doubal-en.html",
+          "pdf": "/research/PCA_Klemera_Doubal_article_en.pdf"
+        },
+        "ru": {
+          "title": "Объединение метода главных компонент и метода Klemera-Doubal для оценки биологического возраста по метилированию ДНК",
+          "dek": "Открытый препринт о сочетании PCA и метода Klemera-Doubal для оценки биологического возраста по метилированию ДНК крови.",
+          "source": "publications/sources/pca-klemera-doubal/ru.html",
+          "path": "/research/pca-klemera-doubal-ru.html",
+          "pdf": "/research/PCA_Klemera_Doubal_article_ru.pdf"
+        }
+      }
+    }
+  ]
+}
