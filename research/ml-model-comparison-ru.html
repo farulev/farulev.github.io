@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сравнение современных моделей машинного обучения для оценки биологического возраста по метилированию ДНК крови | FARULEV</title>
+<meta name="description" content="Нейросети, AltumAge, градиентный бустинг и линейные модели в сравнении с PCA и методом Klemera-Doubal на независимой когорте.">
+<link rel="canonical" href="https://farulev.com/research/ml-model-comparison-ru.html">
+<link rel="alternate" hreflang="en" href="https://farulev.com/research/ml-model-comparison-en.html">
+<link rel="alternate" hreflang="ru" href="https://farulev.com/research/ml-model-comparison-ru.html">
+<link rel="alternate" hreflang="x-default" href="https://farulev.com/research/ml-model-comparison-ru.html">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FARULEV">
+<meta property="og:title" content="Сравнение современных моделей машинного обучения для оценки биологического возраста по метилированию ДНК крови | FARULEV">
+<meta property="og:description" content="Нейросети, AltumAge, градиентный бустинг и линейные модели в сравнении с PCA и методом Klemera-Doubal на независимой когорте.">
+<meta property="og:url" content="https://farulev.com/research/ml-model-comparison-ru.html">
+<meta property="og:image" content="https://farulev.com/assets/img/og-image.jpg?v=759cbd2135">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Сравнение современных моделей машинного обучения для оценки биологического возраста по метилированию ДНК крови | FARULEV">
+<meta name="twitter:description" content="Нейросети, AltumAge, градиентный бустинг и линейные модели в сравнении с PCA и методом Klemera-Doubal на независимой когорте.">
+<link rel="icon" href="/assets/img/favicon.svg?v=508ca19b02" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap&amp;subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261227c">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Сравнение современных моделей машинного обучения для оценки биологического возраста по метилированию ДНК крови", "datePublished": "2026-12-28", "inLanguage": "ru", "author": {"@type": "Person", "name": "Rodion Farulev", "url": "https://farulev.com/"}, "url": "https://farulev.com/research/ml-model-comparison-ru.html", "isAccessibleForFree": true}</script>
+</head>
+<body class="pub-body">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top solid">
+ <a class="logo" href="/ru/" aria-label="FARULEV home">FARULEV</a>
+ <nav id="nav" class="nav" aria-label="Main"><a href="/ru/#watch">Видео</a><a href="/ru/#listen">Слушать</a><a class="nav-shop" href="/ru/shop/">Магазин</a><a href="/ru/#subscribe">Подписка</a><a href="/ru/#book">Пригласить</a><a href="/ru/#gallery">Фото</a><a href="/ru/#events">Концерты</a><a href="/ru/#about">Биография</a><a href="/ru/#research">Исследования</a><a class="nav-pub on" aria-current="page" href="/ru/research/">Статьи</a><a href="/ru/terhon/">Terhon</a><a href="/ru/#contact">Контакты</a><div class="nsoc"><a href="https://vk.com/farulev" rel="me noopener" target="_blank" aria-label="VK" title="VK"><svg viewBox="0 0 24 24"><text x="12" y="16.5" text-anchor="middle" font-size="9" font-weight="700" font-family="system-ui,Arial,sans-serif" fill="currentColor">VK</text></svg></a><a href="https://rutube.ru/channel/29667556/" rel="me noopener" target="_blank" aria-label="Rutube" title="Rutube"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="12" y="16" text-anchor="middle" font-size="9" font-weight="700" font-family="system-ui,Arial,sans-serif" fill="currentColor">R</text></svg></a><a href="https://t.me/farulev" rel="me noopener" target="_blank" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24"><path d="M3 11.5L20.5 4.5 17.5 19.5 11.5 15.5 9.5 19 9 14 17 7.5 7.5 13z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a><a href="https://www.youtube.com/@CyberFarulev" rel="me noopener" target="_blank" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://www.instagram.com/cyberfarulev/" rel="me noopener" target="_blank" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a><a href="https://www.facebook.com/celle0n" rel="me noopener" target="_blank" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.7c0-.9.3-1.5 1.5-1.5h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.3H8v3h2.6V21" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a href="https://x.com/farulevcello" rel="me noopener" target="_blank" aria-label="X" title="X"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="1.8"/></svg></a><a href="https://soundcloud.com/farulev" rel="me noopener" target="_blank" aria-label="SoundCloud" title="SoundCloud"><svg viewBox="0 0 24 24"><path d="M9 16V9.8A3.3 3.3 0 0 1 15.2 9 3.6 3.6 0 0 1 22 12.4V16M9 16H22M3 16h1.2M5.4 16h1.2M7.6 16h1.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a><a href="https://github.com/farulev" rel="me noopener" target="_blank" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5m12 4.5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a><a href="https://www.linkedin.com/in/celleon/" rel="me noopener" target="_blank" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 10.5V17M8 7.5v.2M12 17v-4.2c0-1.3.8-2.1 2-2.1s2 .8 2 2.1V17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></div></nav>
+ <div class="hr"><div class="hsoc"><a href="https://vk.com/farulev" rel="me noopener" target="_blank" aria-label="VK" title="VK"><svg viewBox="0 0 24 24"><text x="12" y="16.5" text-anchor="middle" font-size="9" font-weight="700" font-family="system-ui,Arial,sans-serif" fill="currentColor">VK</text></svg></a><a href="https://rutube.ru/channel/29667556/" rel="me noopener" target="_blank" aria-label="Rutube" title="Rutube"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="12" y="16" text-anchor="middle" font-size="9" font-weight="700" font-family="system-ui,Arial,sans-serif" fill="currentColor">R</text></svg></a><a href="https://t.me/farulev" rel="me noopener" target="_blank" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24"><path d="M3 11.5L20.5 4.5 17.5 19.5 11.5 15.5 9.5 19 9 14 17 7.5 7.5 13z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a><a href="https://www.youtube.com/@CyberFarulev" rel="me noopener" target="_blank" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://www.instagram.com/cyberfarulev/" rel="me noopener" target="_blank" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a><a href="https://www.facebook.com/celle0n" rel="me noopener" target="_blank" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.7c0-.9.3-1.5 1.5-1.5h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.3H8v3h2.6V21" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div><a class="hshop" href="/ru/shop/" aria-label="Магазин" title="Магазин"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8h11l1 12.5H5.5L6.5 8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Магазин</span></a><nav class="langs" aria-label="Language"><details class="lang-dd"><summary aria-label="Language">RU</summary><div class="lang-dd-list"><a class="lang" href="/research/ml-model-comparison-en.html" hreflang="en" lang="en">EN</a><a class="lang on" aria-current="page" href="/research/ml-model-comparison-ru.html" hreflang="ru" lang="ru">RU</a><a class="lang" href="/research/ml-model-comparison-en.html" hreflang="zh-CN" lang="zh-CN">中文</a><a class="lang" href="/research/ml-model-comparison-en.html" hreflang="ko" lang="ko">한국어</a></div></details><span class="lang-inline"><a class="lang" href="/research/ml-model-comparison-en.html" hreflang="en" lang="en">EN</a><a class="lang on" aria-current="page" href="/research/ml-model-comparison-ru.html" hreflang="ru" lang="ru">RU</a><a class="lang" href="/research/ml-model-comparison-en.html" hreflang="zh-CN" lang="zh-CN">中文</a><a class="lang" href="/research/ml-model-comparison-en.html" hreflang="ko" lang="ko">한국어</a></span></nav><a class="btn acc sm hbook" href="/ru/#book">Пригласить</a>
+ <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button></div>
+</header>
+<main id="main">
+<article class="pub-article">
+ <header class="shop-hero pub-hero"><div class="wrap pub-article-head">
+  <a class="shop-back" href="/ru/research/">Все публикации</a>
+  <p class="pub-meta"><span>Препринт</span><span>Наука</span><time datetime="2026-12-28">28 декабря 2026</time></p>
+  <h1>Сравнение современных моделей машинного обучения для оценки биологического возраста по метилированию ДНК крови</h1>
+  <p class="pub-by">Родион Фарулев</p>
+  <div class="pub-toolbar">
+   <div class="pub-lang-switch"><a class="pub-lang" href="/research/ml-model-comparison-en.html">английском</a><a class="pub-lang on" href="/research/ml-model-comparison-ru.html">русском</a></div>
+   <div class="pub-actions"><a class="btn sm" href="/research/ML_model_comparison_biological_age_ru.pdf">PDF</a></div>
+  </div>
+ </div></header>
+ <div class="wrap pub-read">
+  <nav class="pub-toc" aria-label="Содержание"><p>Содержание</p><ul><li><a href="#таблица-сравнения">Таблица сравнения</a></li><li><a href="#altumage-и-пересечение-данных">AltumAge и пересечение данных</a></li><li><a href="#устойчивость-к-шуму">Устойчивость к шуму</a></li><li><a href="#что-не-завершено">Что не завершено</a></li><li><a href="#вывод">Вывод</a></li><li><a href="#доступность-данных">Доступность данных</a></li><li><a href="#раскрытие-использования-ai">Раскрытие использования AI</a></li><li><a href="#литература">Литература</a></li></ul></nav>
+  <div class="pub-prose">
+
+<p><strong>Автор:</strong> Родион Фарулев</p>
+<p><strong>Проведение исследования:</strong> расчеты, анализ и текст подготовлены AI-ассистентом по просьбе Родиона Фарулева на открытых данных NCBI GEO. Это открытый препринт, он не проходил рецензирование.</p>
+<p><strong>Дата:</strong> 28 декабря 2026 года</p>
+<p><strong>Данные:</strong> GSE40279 (Hannum и соавторы, 2013; n = 656, обучающая когорта) и GSE87571 (Johansson и соавторы, 2013; n = 729, независимая внешняя проверка)</p>
+<p><strong>Связанное исследование:</strong> «Объединение метода главных компонент и метода Klemera-Doubal для оценки биологического возраста по метилированию ДНК». Код и результаты: <a href="https://github.com/farulev/pca-klemera-doubal-biological-age" target="_blank" rel="noopener">https://github.com/farulev/pca-klemera-doubal-biological-age</a></p>
+<p><strong>Лицензия:</strong> CC BY 4.0</p>
+<p>Проверка на независимой когорте GSE87571 (729 человека, цельная кровь). Все модели, кроме опубликованных часов Horvath и AltumAge, обучены на GSE40279 (656 человек). Метрика: средняя абсолютная ошибка (MAE) предсказания паспортного возраста, в годах.</p>
+<h2 id="таблица-сравнения">Таблица сравнения</h2>
+<div class="pub-table"><table>
+<thead>
+<tr>
+<th>Модель</th>
+<th>Тип</th>
+<th style="text-align: right;">MAE, лет</th>
+<th style="text-align: right;">r</th>
+<th style="text-align: right;">Наклон</th>
+<th style="text-align: right;">Сдвиг, лет</th>
+<th style="text-align: right;">Разброс при шуме 0.02, лет</th>
+<th style="text-align: right;">Разброс при шуме 0.05, лет</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ElasticNetCV, 1000 CpG по связи с возрастом</td>
+<td>линейная, контроль</td>
+<td style="text-align: right;">3.20</td>
+<td style="text-align: right;">0.982</td>
+<td style="text-align: right;">0.989</td>
+<td style="text-align: right;">+0.42</td>
+<td style="text-align: right;">0.89</td>
+<td style="text-align: right;">2.21</td>
+</tr>
+<tr>
+<td>RidgeCV, 1000 CpG по связи с возрастом</td>
+<td>линейная, контроль</td>
+<td style="text-align: right;">3.30</td>
+<td style="text-align: right;">0.981</td>
+<td style="text-align: right;">0.965</td>
+<td style="text-align: right;">+0.54</td>
+<td style="text-align: right;">0.76</td>
+<td style="text-align: right;">1.89</td>
+</tr>
+<tr>
+<td>CpG ElasticNet (исходный проект)</td>
+<td>линейная</td>
+<td style="text-align: right;">3.44</td>
+<td style="text-align: right;">0.982</td>
+<td style="text-align: right;">0.974</td>
+<td style="text-align: right;">+1.63</td>
+<td style="text-align: right;">0.87</td>
+<td style="text-align: right;">2.22</td>
+</tr>
+<tr>
+<td>MLP, ансамбль из 3 сетей, 5000 CpG</td>
+<td>нейросеть</td>
+<td style="text-align: right;">3.87</td>
+<td style="text-align: right;">0.984</td>
+<td style="text-align: right;">0.919</td>
+<td style="text-align: right;">+2.63</td>
+<td style="text-align: right;">0.58</td>
+<td style="text-align: right;">1.46</td>
+</tr>
+<tr>
+<td>Horvath 2013</td>
+<td>линейная, опубликованная</td>
+<td style="text-align: right;">3.90</td>
+<td style="text-align: right;">0.971</td>
+<td style="text-align: right;">0.979</td>
+<td style="text-align: right;">+0.33</td>
+<td style="text-align: right;">3.16</td>
+<td style="text-align: right;">7.32</td>
+</tr>
+<tr>
+<td>MLP, ансамбль из 3 сетей, 1000 CpG</td>
+<td>нейросеть</td>
+<td style="text-align: right;">4.23</td>
+<td style="text-align: right;">0.981</td>
+<td style="text-align: right;">0.861</td>
+<td style="text-align: right;">+2.00</td>
+<td style="text-align: right;">0.86</td>
+<td style="text-align: right;">2.12</td>
+</tr>
+<tr>
+<td>AltumAge, 20318 CpG</td>
+<td>глубокая нейросеть</td>
+<td style="text-align: right;">4.71</td>
+<td style="text-align: right;">0.971</td>
+<td style="text-align: right;">0.813</td>
+<td style="text-align: right;">+0.91</td>
+<td style="text-align: right;">2.92</td>
+<td style="text-align: right;">6.15</td>
+</tr>
+<tr>
+<td>RidgeCV, 5000 CpG по связи с возрастом</td>
+<td>линейная, контроль</td>
+<td style="text-align: right;">4.72</td>
+<td style="text-align: right;">0.982</td>
+<td style="text-align: right;">0.964</td>
+<td style="text-align: right;">+4.14</td>
+<td style="text-align: right;">0.74</td>
+<td style="text-align: right;">1.82</td>
+</tr>
+<tr>
+<td>LightGBM, 5000 CpG по связи с возрастом</td>
+<td>бустинг</td>
+<td style="text-align: right;">5.50</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0.778</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>LightGBM, 50000 CpG по дисперсии</td>
+<td>бустинг</td>
+<td style="text-align: right;">5.67</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>XGBoost, 1000 CpG по связи с возрастом</td>
+<td>бустинг</td>
+<td style="text-align: right;">5.75</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>XGBoost, 5000 CpG по связи с возрастом</td>
+<td>бустинг</td>
+<td style="text-align: right;">5.76</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>LightGBM, 1000 CpG по связи с возрастом</td>
+<td>бустинг</td>
+<td style="text-align: right;">5.85</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0.754</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>PCA + KDM BA_E, 50 компонент, коррекция EpiDISH RPC</td>
+<td>PCA + KDM</td>
+<td style="text-align: right;">7.04</td>
+<td style="text-align: right;">0.913</td>
+<td style="text-align: right;">0.902</td>
+<td style="text-align: right;">+2.80</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>LightGBM, 5000 CpG по дисперсии</td>
+<td>бустинг</td>
+<td style="text-align: right;">9.73</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>PCA + KDM BA_E, 30 компонент, без коррекции</td>
+<td>PCA + KDM</td>
+<td style="text-align: right;">8.50</td>
+<td style="text-align: right;">0.938</td>
+<td style="text-align: right;">0.734</td>
+<td style="text-align: right;">+6.17</td>
+<td style="text-align: right;">0.18</td>
+<td style="text-align: right;">0.45</td>
+</tr>
+</tbody>
+</table></div>
+<p>Пустые клетки: предсказания этих запусков не сохранялись, поэтому остальные метрики не пересчитаны. Для LightGBM и XGBoost устойчивость к шуму не проверялась.</p>
+<h2 id="altumage-и-пересечение-данных">AltumAge и пересечение данных</h2>
+<p>AltumAge (de Lima Camillo и др., npj Aging, 2022) обучена на 142 наборах. По статье и коду авторов каждый набор делился 60 на 40, и итоговая модель обучалась на 60-процентной части всех наборов. В сводке результатов авторов есть E-GEOD-40279 (тестовая часть, 263 образца, это около 40 процентов от 656). Значит, около 60 процентов GSE40279 участвовали в обучении AltumAge. На всей GSE40279 AltumAge ошибается на 3.47 года, но эта цифра не является независимой проверкой.</p>
+<p>GSE87571 в списке 142 наборов AltumAge отсутствует, поэтому MAE 4.71 года на GSE87571 является независимой оценкой.</p>
+<h2 id="устойчивость-к-шуму">Устойчивость к шуму</h2>
+<p>Протокол тот же, что в исходном отчёте: к beta-значениям GSE87571 добавляется гауссов шум, значения обрезаются в [0, 1], 15 повторов, каждый третий образец. Разброс: среднее по образцам стандартное отклонение предсказания между повторами, в годах.</p>
+<p>AltumAge к шуму чувствительна примерно как часы Horvath. Небольшая нейросеть на 5000 CpG устойчивее, чем CpG ElasticNet (0.58 против 0.87 года при шуме 0.02), но PCA-модели всё равно устойчивее всех (около 0.18 года).</p>
+<h2 id="что-не-завершено">Что не завершено</h2>
+<p>Запуск bench3 (LightGBM на 1000, 5000 и 20000 CpG по связи с возрастом, затем MLP) был остановлен, потому что LightGBM на 20000 CpG считался больше 9 минут без результата. Сохранены его результаты: LightGBM 1000 CpG MAE 5.85, 5000 CpG MAE 5.50. LightGBM на 20000 CpG и MLP из bench3 не получены; вместо них обучена отдельная небольшая нейросеть. Контрольный ElasticNetCV на 5000 CpG тоже остановлен из-за долгого счёта.</p>
+<h2 id="вывод">Вывод</h2>
+<p>Современные модели не показали преимущества перед простой линейной регрессией по точности паспортного возраста. Лучший результат дал линейный ElasticNet на 1000 CpG, отобранных по связи с возрастом в обучающей когорте: 3.20 года. Небольшая нейросеть дала 3.87 года, готовая глубокая нейросеть AltumAge 4.71 года, градиентный бустинг 5.5-5.9 года. Все они лучше PCA + KDM (7.04 года) по ошибке паспортного возраста, но это преимущество дают не нейросети, а прямое использование CpG: линейные модели на CpG тоже точнее PCA.</p>
+<p>Поэтому PCA нужен не ради точности паспортного возраста. Его сильная сторона, показанная в исходном отчёте, это устойчивость к техническому шуму: разброс около 0.18 года против 0.58 у лучшей нейросети, 0.87 у CpG ElasticNet и 2.92 у AltumAge. Данных о смертности в этих наборах нет, поэтому связь оценок с настоящим биологическим старением здесь не проверялась.</p>
+<p>Оговорка: отбор CpG по связи с возрастом и выбор моделей делались с оглядкой на эту же внешнюю когорту, поэтому 3.20 года может быть немного оптимистичной оценкой. Для строгого сравнения нужен выбор настроек только по обучающей когорте или третья независимая когорта.</p>
+<h2 id="доступность-данных">Доступность данных</h2>
+<p>Когорты метилирования открыто доступны в NCBI GEO: GSE40279 и GSE87571. Сводная таблица сравнения и сохраненные результаты моделей приложены к отчету как дополнительные файлы. Код и результаты связанного исследования PCA + KDM доступны по адресу <a href="https://github.com/farulev/pca-klemera-doubal-biological-age" target="_blank" rel="noopener">https://github.com/farulev/pca-klemera-doubal-biological-age</a>.</p>
+<h2 id="раскрытие-использования-ai">Раскрытие использования AI</h2>
+<p>Исследование выполнено AI-ассистентом по просьбе Родиона Фарулева. AI-ассистент выполнил расчеты, анализ и написание текста. Соавторы не указаны.</p>
+<h2 id="литература">Литература</h2>
+<ol>
+<li>de Lima Camillo, L. P., Lapierre, L. R., and Singh, R. (2022). A pan-tissue DNA-methylation epigenetic clock based on deep learning. npj Aging, 8, 4. <a href="https://doi.org/10.1038/s41514-022-00085-y" target="_blank" rel="noopener">https://doi.org/10.1038/s41514-022-00085-y</a></li>
+<li>Horvath, S. (2013). DNA methylation age of human tissues and cell types. Genome Biology, 14(10), R115. <a href="https://doi.org/10.1186/gb-2013-14-10-r115" target="_blank" rel="noopener">https://doi.org/10.1186/gb-2013-14-10-r115</a></li>
+<li>Hannum, G., Guinney, J., Zhao, L., Zhang, L., Hughes, G., Sadda, S., and others (2013). Genome-wide methylation profiles reveal quantitative views of human aging rates. Molecular Cell, 49(2), 359-367. <a href="https://doi.org/10.1016/j.molcel.2012.10.016" target="_blank" rel="noopener">https://doi.org/10.1016/j.molcel.2012.10.016</a></li>
+<li>Johansson, A., Enroth, S., and Gyllensten, U. (2013). Continuous aging of the human DNA methylome throughout the human lifespan. PLoS ONE, 8(6), e67378. <a href="https://doi.org/10.1371/journal.pone.0067378" target="_blank" rel="noopener">https://doi.org/10.1371/journal.pone.0067378</a></li>
+<li>Klemera, P., and Doubal, S. (2006). A new approach to the concept and computation of biological age. Mechanisms of Ageing and Development, 127(3), 240-248. <a href="https://doi.org/10.1016/j.mad.2005.10.004" target="_blank" rel="noopener">https://doi.org/10.1016/j.mad.2005.10.004</a></li>
+<li>Higgins-Chen, A. T., Thrush, K. L., Wang, Y., Minteer, C. J., Kuo, P. L., Wang, M., Niimi, P., Sturm, G., and others (2022). A computational solution for bolstering reliability of epigenetic clocks: implications for clinical trials and longitudinal tracking. Nature Aging, 2(7), 644-661. <a href="https://doi.org/10.1038/s43587-022-00248-2" target="_blank" rel="noopener">https://doi.org/10.1038/s43587-022-00248-2</a></li>
+<li>Teschendorff, A. E., Breeze, C. E., Zheng, S. C., and Beck, S. (2017). A comparison of reference-based algorithms for correcting cell-type heterogeneity in Epigenome-Wide Association Studies (EpiDISH). BMC Bioinformatics, 18, 105. <a href="https://doi.org/10.1186/s12859-017-1511-5" target="_blank" rel="noopener">https://doi.org/10.1186/s12859-017-1511-5</a></li>
+<li>Фарулев, Р. (2026). Объединение метода главных компонент и метода Klemera-Doubal для оценки биологического возраста по метилированию ДНК. Открытый препринт. <a href="https://github.com/farulev/pca-klemera-doubal-biological-age" target="_blank" rel="noopener">https://github.com/farulev/pca-klemera-doubal-biological-age</a></li>
+</ol>
+  </div>
+ </div>
+</article>
+</main>
+<footer id="footer"><div class="wrap">
+ <div class="fgrid only-soc">
+  <div class="fsoc"><p class="kicker">Social</p><div class="social"><a href="https://vk.com/farulev" rel="me noopener" target="_blank" aria-label="VK" title="VK"><svg viewBox="0 0 24 24"><text x="12" y="16.5" text-anchor="middle" font-size="9" font-weight="700" font-family="system-ui,Arial,sans-serif" fill="currentColor">VK</text></svg></a><a href="https://rutube.ru/channel/29667556/" rel="me noopener" target="_blank" aria-label="Rutube" title="Rutube"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="12" y="16" text-anchor="middle" font-size="9" font-weight="700" font-family="system-ui,Arial,sans-serif" fill="currentColor">R</text></svg></a><a href="https://t.me/farulev" rel="me noopener" target="_blank" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24"><path d="M3 11.5L20.5 4.5 17.5 19.5 11.5 15.5 9.5 19 9 14 17 7.5 7.5 13z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a><a href="https://www.youtube.com/@CyberFarulev" rel="me noopener" target="_blank" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a href="https://www.instagram.com/cyberfarulev/" rel="me noopener" target="_blank" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a><a href="https://www.facebook.com/celle0n" rel="me noopener" target="_blank" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.7c0-.9.3-1.5 1.5-1.5h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.3H8v3h2.6V21" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a href="https://x.com/farulevcello" rel="me noopener" target="_blank" aria-label="X" title="X"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="1.8"/></svg></a><a href="https://soundcloud.com/farulev" rel="me noopener" target="_blank" aria-label="SoundCloud" title="SoundCloud"><svg viewBox="0 0 24 24"><path d="M9 16V9.8A3.3 3.3 0 0 1 15.2 9 3.6 3.6 0 0 1 22 12.4V16M9 16H22M3 16h1.2M5.4 16h1.2M7.6 16h1.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a><a href="https://github.com/farulev" rel="me noopener" target="_blank" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5m12 4.5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a><a href="https://www.linkedin.com/in/celleon/" rel="me noopener" target="_blank" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 10.5V17M8 7.5v.2M12 17v-4.2c0-1.3.8-2.1 2-2.1s2 .8 2 2.1V17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></div></div>
+ </div>
+ <div class="fbot">
+  <div class="logo">FARULEV</div>
+  <p class="fcontact"><a href="mailto:rodionfarulev@gmail.com">Email</a><a href="https://t.me/farulevbot" target="_blank" rel="noopener">Telegram</a><a href="https://wa.me/message/OKL5R6RD77RZG1" target="_blank" rel="noopener">WhatsApp</a></p>
+  <a class="btn sm" href="/ru/#book">Пригласить</a>
+  <p>Сеул, Южная Корея &middot; концерты по всему миру &middot; &copy; 2026 Rodion Farulev</p>
+  <p class="official">Официальные профили FARULEV только те, что указаны на этой странице. FARULEV никогда не просит у поклонников деньги или личные данные в личных сообщениях.</p>
+ </div>
+</div></footer>
+<div class="mbar"><a href="/ru/#book" class="acc" aria-label="Пригласить"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="ml">Заказ</span></a><a href="https://t.me/farulevbot" target="_blank" rel="noopener" class="" aria-label="Telegram"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5L20.5 4.5 17.5 19.5 11.5 15.5 9.5 19 9 14 17 7.5 7.5 13z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="ml">TG</span></a><a href="https://wa.me/message/OKL5R6RD77RZG1" target="_blank" rel="noopener" class="" aria-label="WhatsApp"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1.2-3.2A8 8 0 1 1 19 12a8 8 0 0 1-11.2 7.3L5 19z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.2 9.8c.2-.5.3-.8.8-.8h.6c.2 0 .4.2.5.5l.5 1.2c.1.3 0 .5-.2.7l-.5.5c.4.8 1.2 1.6 2 2l.5-.5c.2-.2.5-.3.7-.2l1.2.5c.3.1.5.3.5.5v.6c0 .5-.3.6-.8.8A6 6 0 0 1 9.2 9.8z" fill="currentColor"/></svg></span><span class="ml">WA</span></a><a href="mailto:rodionfarulev@gmail.com" class="" aria-label="Email"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span class="ml">Почта</span></a></div>
+<script src="/assets/js/main.js?v=20261224a" defer></script>
+<script src="/assets/js/publications.js?v=20261227a" defer></script>
+</body>
+</html>

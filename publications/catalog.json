@@ -25,6 +25,103 @@
           "pdf": "/research/PCA_Klemera_Doubal_article_ru.pdf"
         }
       }
+    },
+    {
+      "slug": "ml-model-comparison",
+      "date": "2026-12-28",
+      "topic": "science",
+      "kind": "preprint",
+      "featured": false,
+      "defaultLang": "en",
+      "langs": {
+        "en": {
+          "title": "Comparison of modern machine learning models for biological age estimation from blood DNA methylation",
+          "dek": "Neural networks, AltumAge, gradient boosting and linear models compared with PCA and the Klemera-Doubal method on an independent cohort.",
+          "source": "publications/sources/ml-model-comparison/en.html",
+          "path": "/research/ml-model-comparison-en.html",
+          "pdf": "/research/ML_model_comparison_biological_age_en.pdf"
+        },
+        "ru": {
+          "title": "Сравнение современных моделей машинного обучения для оценки биологического возраста по метилированию ДНК крови",
+          "dek": "Нейросети, AltumAge, градиентный бустинг и линейные модели в сравнении с PCA и методом Klemera-Doubal на независимой когорте.",
+          "source": "publications/sources/ml-model-comparison/ru.html",
+          "path": "/research/ml-model-comparison-ru.html",
+          "pdf": "/research/ML_model_comparison_biological_age_ru.pdf"
+        }
+      }
+    },
+    {
+      "slug": "human-aging-biology",
+      "date": "2026-12-28",
+      "topic": "science",
+      "kind": "preprint",
+      "featured": false,
+      "defaultLang": "en",
+      "langs": {
+        "en": {
+          "title": "Human aging biology: mechanisms, accuracy of age estimation and measurement of intervention effects",
+          "dek": "Mechanisms of aging, a learning curve for DNA methylation age prediction, NHANES PhenoAge and mortality, and longitudinal clocks.",
+          "source": "publications/sources/human-aging-biology/en.html",
+          "path": "/research/human-aging-biology-en.html",
+          "pdf": "/research/Human_aging_biology_en.pdf"
+        },
+        "ru": {
+          "title": "Биология старения человека: механизмы, точность оценки возраста и измерение эффекта вмешательств",
+          "dek": "Механизмы старения, кривая обучения для предсказания возраста по метилированию ДНК, PhenoAge и смертность по NHANES, продольные часы.",
+          "source": "publications/sources/human-aging-biology/ru.html",
+          "path": "/research/human-aging-biology-ru.html",
+          "pdf": "/research/Human_aging_biology_ru.pdf"
+        }
+      },
+      "cover": "/research/figures/learning_curve_and_predictions.png"
+    },
+    {
+      "slug": "planarians-and-aging",
+      "date": "2026-12-28",
+      "topic": "science",
+      "kind": "article",
+      "featured": false,
+      "defaultLang": "en",
+      "langs": {
+        "en": {
+          "title": "A \"recipe for eternal youth\" modelled on planarians: what the science says",
+          "dek": "A literature review of planarian aging, regeneration, neoblasts and memory, and of what is realistic for humans.",
+          "source": "publications/sources/planarians-and-aging/en.html",
+          "path": "/research/planarians-and-aging-en.html",
+          "pdf": "/research/Planarians_and_aging_en.pdf"
+        },
+        "ru": {
+          "title": "Рецепт «вечной молодости» по образцу планарий: что говорит наука",
+          "dek": "Обзор литературы о старении, регенерации, необластах и памяти планарий и о том, что реалистично для человека.",
+          "source": "publications/sources/planarians-and-aging/ru.html",
+          "path": "/research/planarians-and-aging-ru.html",
+          "pdf": "/research/Planarians_and_aging_ru.pdf"
+        }
+      }
+    },
+    {
+      "slug": "aging-biology-review",
+      "date": "2026-12-28",
+      "topic": "science",
+      "kind": "note",
+      "featured": false,
+      "defaultLang": "en",
+      "langs": {
+        "en": {
+          "title": "Human aging biology and methods for estimating biological age: a literature review",
+          "dek": "Review of hallmarks of aging, biological-age clocks, interventions and open datasets for evaluating drugs.",
+          "source": "publications/sources/aging-biology-review/en.html",
+          "path": "/research/aging-biology-review-en.html",
+          "pdf": "/research/Aging_biology_and_biological_age_review_en.pdf"
+        },
+        "ru": {
+          "title": "Биология старения человека и методы оценки биологического возраста: обзор литературы",
+          "dek": "Обзор признаков старения, часов биологического возраста, вмешательств и открытых наборов данных для оценки лекарств.",
+          "source": "publications/sources/aging-biology-review/ru.html",
+          "path": "/research/aging-biology-review-ru.html",
+          "pdf": "/research/Aging_biology_and_biological_age_review_ru.pdf"
+        }
+      }
     }
   ]
 }

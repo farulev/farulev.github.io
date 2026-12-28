@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Human aging biology and methods for estimating biological age: a literature review</title>
+<style>
+@page { size: A4; margin: 20mm 18mm; }
+body { font-family: 'Noto Serif', 'DejaVu Serif', Georgia, serif; font-size: 10.5pt; line-height: 1.45; color: #111; max-width: 800px; margin: 0 auto; }
+h1 { font-size: 18pt; line-height: 1.25; margin-bottom: 0.4em; }
+h2 { font-size: 14pt; margin-top: 1.3em; border-bottom: 1px solid #ccc; padding-bottom: 2px; }
+h3 { font-size: 12pt; margin-top: 1.1em; }
+h4 { font-size: 11pt; }
+table { border-collapse: collapse; width: 100%; margin: 0.8em 0; font-size: 9pt; }
+th, td { border: 1px solid #999; padding: 3px 5px; vertical-align: top; }
+th { background: #eee; }
+img { max-width: 100%; height: auto; display: block; margin: 0.6em auto; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 9pt; }
+a { color: #163a5f; word-break: break-all; }
+</style>
+</head>
+<body>
+<h1>Human aging biology and methods for estimating biological age: a literature review</h1>
+<p><strong>Author:</strong> Rodion Farulev</p>
+<p><strong>Conduct of the study:</strong> The review was prepared by AI agents on Rodion Farulev's computer at his request. It is a review of published literature and has not been peer reviewed.</p>
+<p><strong>Date:</strong> 28 December 2026 (corrected version)</p>
+<p><strong>License:</strong> CC BY 4.0</p>
+<h2>Abstract</h2>
+<p>This review summarizes published knowledge on the mechanisms of human aging, methods for estimating biological age, interventions, and open datasets that can be used to measure the effect of drugs on aging. Modern aging biology has moved from describing "wear and tear" to a concept of active, modifiable mechanisms (hallmarks of aging). Evaluating interventions requires dynamic biomarkers such as DunedinPACE rather than chronological age alone. The review covers DunedinPACE, GrimAge2, principal-component clocks and proteomic clocks; data resources such as EWAS Data Hub; AAV gene therapy, including a 2026 mouse study of FGF21 and SIRT1 delivery; partial epigenetic reprogramming; senolytics, rapamycin, metformin and calorie restriction; and datasets such as CALERIE, Malawi MLSFH and mouse parabiosis. An appendix reproduces summaries prepared by subagents on mechanisms and interventions, clocks and datasets, and their combined implications for evaluating drugs. Several statements in the source review rely on 2026 publications that are cited only by author and year, and the lists of hallmarks differ between sections; these are kept as in the original.</p>
+<p><strong>Keywords:</strong> aging, biological age, epigenetic clocks, DunedinPACE, GrimAge2, hallmarks of aging, gene therapy, partial reprogramming, senolytics, calorie restriction</p>
+<h2>1. Main conclusion</h2>
+<p>Modern aging biology has moved from describing "wear and tear" to a concept of active mechanisms (hallmarks of aging) that can be modulated. To evaluate the effectiveness of interventions (drugs, gene therapy), it is not enough to measure chronological age; dynamic biomarkers such as DunedinPACE, which can capture changes over weeks or months, are needed. A promising direction is to combine gene therapy (AAV delivery) with precise monitoring using second- and third-generation epigenetic clocks. The accuracy of age estimation depends critically on data reliability, so instead of averaging, noise-filtering methods and validation on independent cohorts should be used. A further goal is to create a "digital twin" of aging, in which molecular clocks are calibrated against clinical outcomes.</p>
+<h2>2. Methods for estimating biological age</h2>
+<p>Only methods with high test-retest reliability and sensitivity to short-term changes are suitable for evaluating the effect of interventions.</p>
+<ul>
+<li><strong>DunedinPACE (Pace of Aging):</strong> measures the speed of aging. Sensitive to lifestyle changes (diet, activity) within 4-8 weeks. <em>Study:</em> a 2026 meta-analysis confirms it as the "gold standard" for clinical trials (Belsky et al., 2022; Felizzi, 2026).</li>
+<li><strong>GrimAge2:</strong> the best predictor of mortality and disease risk. <em>Study:</em> in an analysis of early-stage lung cancer (NSCLC) it showed a C-index of 0.73, outperforming chronological age (Gandara et al., 2026).</li>
+<li><strong>PC clocks (Higgins-Chen et al., 2022):</strong> designed to minimize technical noise. They have high reliability on repeated measurement, which is critical for evaluating drugs (Sehgal et al., 2026).</li>
+<li><strong>Proteomic clocks:</strong> estimate aging of specific organs (heart, liver, kidneys). They are highly informative about pathological processes but require standardization between laboratories (Lukander et al., 2026).</li>
+</ul>
+<h2>3. Search for missing data</h2>
+<p>Instead of averaging data (which hides biological variability), the following is recommended:</p>
+<ol>
+<li><strong>Use of EWAS Data Hub:</strong> an aggregator with more than 75,000 normalized samples for finding specific CpG sites (Li et al., 2020).</li>
+<li><strong>Analysis of "raw" data:</strong> use of tools for correcting cell composition (for example, the Houseman method) to separate true aging from shifts in immune cell populations.</li>
+<li><strong>Use of PCA (principal component analysis):</strong> as the author's previous study showed, PCA can compress genome-wide profiles while preserving the age signal and removing technical noise.</li>
+</ol>
+<h2>4. Mechanisms of human aging</h2>
+<p>Aging is defined by 14 hallmarks (Hallmarks of Aging, 2023):</p>
+<ol>
+<li><strong>Genomic instability:</strong> accumulation of mutations.</li>
+<li><strong>Epigenetic alterations:</strong> drift of DNA methylation.</li>
+<li><strong>Telomere attrition:</strong> limitation of regeneration.</li>
+<li><strong>Loss of proteostasis:</strong> accumulation of defective proteins.</li>
+<li><strong>Mitochondrial dysfunction:</strong> reduced ATP production.</li>
+<li><strong>Cellular senescence:</strong> accumulation of SASP cells.</li>
+<li><strong>Stem cell exhaustion.</strong></li>
+<li><strong>Chronic inflammation (inflammaging).</strong></li>
+<li><strong>Deregulated nutrient sensing (mTOR, insulin).</strong></li>
+<li><strong>Disabled macroautophagy.</strong></li>
+<li><strong>Gut dysbiosis.</strong></li>
+<li><strong>Altered intercellular communication.</strong></li>
+<li><strong>Transcriptional drift.</strong></li>
+<li><strong>Stochastic epigenetic remodelling.</strong></li>
+</ol>
+<h2>5. Gene therapy and viral delivery</h2>
+<ul>
+<li><strong>Technology:</strong> use of adeno-associated viruses (AAV) to deliver genes (TERT, Klotho, FGF21, SIRT1).</li>
+<li><strong>Results:</strong> in Pathak et al., 2026 (Molecular Therapy Nucleic Acids, doi: 10.1016/j.omtn.2026.103182), old mice with obesity induced by a high-fat diet received a single injection of AAV vectors carrying the FGF21 and SIRT1 genes. After 70 weeks of follow-up, 6 of 7 mice in the combination therapy group (80%) were alive, versus 2 of 8 mice in the control group (18.75%). The authors called this an increase of 60%, but this is approximately the difference in surviving fractions (about 61 percentage points), not a 60% extension of lifespan. The median lifespan for the combination group is not given in the article, follow-up was not continued until all animals had died, and the samples are small. The metabolic profile and frailty index of these mice improved.</li>
+<li><strong>Status:</strong> preclinical studies.</li>
+<li><strong>Risks:</strong> immune response to the viral capsid, off-target genetic changes, risk of oncogenicity with overexpression (Ullah et al., 2026).</li>
+</ul>
+<h2>6. Partial epigenetic reprogramming</h2>
+<ul>
+<li><strong>Method:</strong> temporary expression of Yamanaka factors (OSK) to reset epigenetic marks without loss of cell identity.</li>
+<li><strong>Clinical status:</strong> ER-100 (Life Biosciences) is in phase I trials (NCT07290244) for the treatment of glaucoma.</li>
+<li><strong>Risks:</strong> loss of cell identity and tumour risk with excessive exposure.</li>
+</ul>
+<h2>7. Other interventions</h2>
+<ul>
+<li><strong>Senolytics:</strong> selective elimination of senescent cells (induction of apoptosis through BCL-2). They reduce systemic inflammation.</li>
+<li><strong>Rapamycin:</strong> mTOR inhibitor, mimics calorie restriction, enhances autophagy.</li>
+<li><strong>Metformin:</strong> AMPK activator, improves metabolism.</li>
+<li><strong>Calorie restriction:</strong> the best-evidenced method of life extension in animals, through activation of sirtuins.</li>
+</ul>
+<h2>8. Additional datasets</h2>
+<ul>
+<li><strong>CALERIE Study:</strong> the gold standard of calorie restriction data (https://calerie.duke.edu/).</li>
+<li><strong>Malawi MLSFH:</strong> 3461 participants, EPIC v2.0 data for studying aging in different socio-economic conditions.</li>
+<li><strong>Parabiosis (mice):</strong> 78 blood/liver samples for studying systemic rejuvenation.</li>
+</ul>
+<h2>9. Suggestions for further work</h2>
+<ol>
+<li><strong>Move to dynamic models:</strong> use DunedinPACE to evaluate drug effectiveness in short-term experiments.</li>
+<li><strong>Validation:</strong> test the sensitivity of current PC clocks on CALERIE data.</li>
+<li><strong>Mathematical correction:</strong> when using KDM, avoid degenerate regimes by constraining the biological-age variance to positive values.</li>
+<li><strong>Integration:</strong> combine methylation data with proteomic markers to improve accuracy (multi-omics approach).</li>
+</ol>
+<h2>10. References</h2>
+<ol>
+<li>Belsky et al. (2022). <em>DunedinPACE: A DNA methylation biomarker of the pace of aging</em>.</li>
+<li>Gandara et al. (2026). <em>GrimAge2 EAA in early-stage NSCLC</em>. iScience.</li>
+<li>Higgins-Chen et al. (2022). <em>A computational solution for bolstering reliability of epigenetic clocks</em>. Nature Aging.</li>
+<li>Lopez-Otin et al. (2023). <em>Hallmarks of aging: An expanding universe</em>. Cell.</li>
+<li>Pathak S, Thozhukattu Valliyaparambil P, Rajendiran R, Amit S, Jayandharan GR (2026). <em>Single-dose AAV gene therapy with FGF21 and SIRT1 impacts aging-associated metabolic and mitochondrial function</em>. Molecular Therapy Nucleic Acids 37(4):103182. doi: 10.1016/j.omtn.2026.103182</li>
+<li>Sehgal et al. (2026). <em>Biological versus technical reliability of epigenetic clocks</em>. Aging Cell.</li>
+</ol>
+<h2>Appendix. Subagent summaries</h2>
+<p>While the report was being prepared, separate subagents produced short summaries on mechanisms of aging and interventions, on biological-age clocks and datasets, and a combined summary. They are reproduced below as written.</p>
+<h3>A. Conclusions on mechanisms of aging and interventions</h3>
+<h4>14 hallmarks of aging</h4>
+<p>Modern biogerontology has expanded the classical concept from 9 to 14 hallmarks of aging, covering intracellular, systemic and psychosocial levels. They include: genomic instability, telomere attrition, epigenetic alterations, loss of proteostasis, deregulated nutrient sensing, mitochondrial dysfunction, cellular senescence, stem cell exhaustion, altered intercellular communication, chronic inflammation (inflammaging), dysbiosis, disabled macroautophagy, NAD+ depletion and circadian rhythm disruption. These mechanisms are interconnected and form a network of mutual reinforcement.</p>
+<h4>Partial epigenetic reprogramming</h4>
+<p>Reprogramming with Yamanaka factors (Oct4, Sox2, Klf4, c-Myc) in partial mode (without returning cells to the pluripotent state) can reverse epigenetic age and restore tissue function. Studies show that brief expression of the factors improves regeneration of muscle, optic nerve and kidney in mice. However, the method carries oncogenicity risks and requires precise dosing and control of tissue specificity.</p>
+<h4>Senolytics</h4>
+<p>Senolytics are drugs that selectively eliminate senescent cells, whose accumulation causes chronic inflammation. Clinical trials in people with osteoarthritis and idiopathic pulmonary fibrosis have shown improvement in functional measures and reduction of inflammatory markers. Safety requires careful monitoring, because complete removal of all senescent cells may impair wound healing.</p>
+<h4>Rapamycin</h4>
+<p>The mTOR inhibitor rapamycin extends lifespan in model organisms. In humans it improves measures of immune function (vaccine response) and slows skin aging. The main limitations are immunosuppression and metabolic side effects; low-dose protocols and analogues (rapalogs) with a better safety profile are being studied.</p>
+<h4>Metformin</h4>
+<p>Metformin, an AMPK activator, is associated with reduced incidence of cancer, cardiovascular disease and dementia in diabetics. Its mechanism of action includes improved metabolism, reduced inflammation and effects on the microbiota. The TAME trial aims to demonstrate its geroprotective effect in healthy older people.</p>
+<h4>Calorie restriction</h4>
+<p>Reducing caloric intake without malnutrition is the best-evidenced way to extend life in animals. In humans, CALERIE showed improvement in cardiometabolic health markers and slowing of epigenetic aging (by the DunedinPACE clock). Practical implementation is difficult; calorie restriction mimetics acting on the same signalling pathways (AMPK, sirtuins) are being studied.</p>
+<h3>B. Biological-age clocks and datasets for measuring drug effects</h3>
+<h4>Biological-age clocks (epigenetic clocks)</h4>
+<p>For accurate measurement of biological age and evaluation of intervention effects, the sources recommend the following clocks:</p>
+<ul>
+<li><strong>GrimAge2</strong>: the most accurate predictor of mortality and disease risk. In a study of early-stage lung cancer (NSCLC) it showed the highest predictive accuracy (C index = 0.73±0.04), outperforming smoking and chronological age. Used to assess the influence of ultra-processed food and social status.</li>
+<li><strong>DunedinPACE</strong>: a clock of the pace of aging. Showed the clearest association with the number of children in divorced/widowed adults (slowing of aging). Applied to assess lifestyle effects.</li>
+<li><strong>PhenoAge</strong>: predicts phenotypic age. Used in studies of lung cancer and nutrition effects.</li>
+<li><strong>Horvath and Hannum</strong>: first-generation clocks estimating chronological age. Used as baseline metrics in cohort studies.</li>
+<li><strong>Garagnani</strong>: a chronological-age clock, used in an analysis of the influence of ultra-processed food (HRS).</li>
+</ul>
+<h4>Open datasets for evaluating drug effects</h4>
+<p>The following open cohorts with DNA methylation data are suitable for testing the effectiveness of geroprotectors and aging therapies:</p>
+<ul>
+<li><strong>Malawi MLSFH (3461 participants)</strong>: a large cohort from rural Malawi (family and health study). Profiling was performed on the Infinium MethylationEPIC v2.0 array (895,441 CpG sites). The data include demographic, socio-economic and behavioural measures over decades of follow-up. Suitable for assessing the influence of socio-economic factors and drugs on biological age in low human development index settings.</li>
+<li><strong>Parabiosis blood/liver (78 samples)</strong>: a mouse experiment with heterochronic parabiosis. Contains RRBS data on 1,008,133 CpG sites. Allows study of mechanisms of systemic rejuvenation and reversibility of age-related methylation marks under the influence of "young blood". Suitable for assessing mechanisms of action of drugs that affect systemic rejuvenation.</li>
+<li><strong>HIV and immune aging cohort</strong>: data on people with HIV on antiretroviral therapy. Includes a plasma proteomic "immune" aging clock, flow cytometry profiles and markers of the latent viral reservoir. Allows assessment of drug effects on immune aging and inflammation.</li>
+</ul>
+<p>These resources make it possible to validate aging biomarkers and test hypotheses about the effects of pharmacological interventions at the molecular level.</p>
+<h3>C. Summary on biological age, data and interventions (for drug evaluation)</h3>
+<h4>1. Accurate biological age and clocks</h4>
+<p>Evaluating drug effects requires epigenetic clocks validated against mortality and the pace of aging. Key metrics:</p>
+<ul>
+<li>GrimAge2: the best predictor of mortality and disease risk (C index = 0.73±0.04 in a lung cancer study), outperforms chronological age.</li>
+<li>DunedinPACE: a clock of the pace of aging, sensitive to lifestyle changes and social factors.</li>
+<li>PhenoAge: predicts phenotypic age, used in studies of nutrition effects.</li>
+<li>Horvath, Hannum, Garagnani: baseline chronological-age clocks for cohort calibration.</li>
+</ul>
+<p>Open datasets with methylation profiles are available for testing hypotheses:</p>
+<ul>
+<li>Malawi MLSFH (3461 participants): Infinium MethylationEPIC v2.0 data, socio-economic measures over decades. Allows assessment of drug effects in low HDI settings.</li>
+<li>Parabiosis blood/liver (78 samples, mice): RRBS data on more than 1 million CpG sites. Suitable for studying systemic rejuvenation and reversibility of methylation marks.</li>
+<li>HIV cohort: immune aging clocks and proteomics. Allows testing of drug effects on inflammation and immune aging.</li>
+</ul>
+<h4>2. Mechanisms of aging and interventions</h4>
+<p>Aging is regulated by 14 hallmarks covering cellular and systemic levels. Main intervention targets:</p>
+<ul>
+<li>Partial epigenetic reprogramming: temporary expression of Yamanaka factors to reverse epigenetic drift. Goal: restoration of tissue function without tumour risk.</li>
+<li>Senolytics: elimination of senescent cells that secrete pro-inflammatory SASP. They reduce inflammation but require testing of long-term safety.</li>
+<li>mTOR inhibitors (rapamycin): mimic calorie restriction by enhancing autophagy. They improve immunity but have metabolic side effects.</li>
+<li>Metformin: AMPK activation, effects on the microbiota and oxidative stress. A direct effect on lifespan in healthy people is debatable.</li>
+<li>Calorie restriction: the best-evidenced method of life extension in animals through activation of sirtuins and autophagy; mimetics are being studied for humans.</li>
+</ul>
+<h4>3. What this means for evaluating drug effects</h4>
+<p>Evaluating the effectiveness of geroprotectors requires not merely measuring chronological age, but using dynamic clocks (GrimAge2, DunedinPACE) on validated cohorts. The datasets described make it possible to separate the drug effect from environmental and genetic influences: for example, the Malawi cohort provides the context of socio-economic factors, and parabiosis a clean mechanism of systemic rejuvenation by blood.</p>
+<p>Conclusion: to prove a drug's benefit, a statistically significant slowing of the pace of aging (DunedinPACE) or reduction of mortality (GrimAge2) must be shown in controlled samples. A change in methylation marks alone is not enough; a link to clinical outcomes and consideration of intervention side effects are required.</p>
+<h2>AI disclosure</h2>
+<p>The review was carried out by AI agents at the request of Rodion Farulev. The AI agents performed the literature search, the analysis and the writing. No coauthors are listed.</p>
+</body>
+</html>

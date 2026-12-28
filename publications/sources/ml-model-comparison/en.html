@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Comparison of modern machine learning models for biological age estimation from blood DNA methylation</title>
+<style>
+@page { size: A4; margin: 20mm 18mm; }
+body { font-family: 'Noto Serif', 'DejaVu Serif', Georgia, serif; font-size: 10.5pt; line-height: 1.45; color: #111; max-width: 800px; margin: 0 auto; }
+h1 { font-size: 18pt; line-height: 1.25; margin-bottom: 0.4em; }
+h2 { font-size: 14pt; margin-top: 1.3em; border-bottom: 1px solid #ccc; padding-bottom: 2px; }
+h3 { font-size: 12pt; margin-top: 1.1em; }
+h4 { font-size: 11pt; }
+table { border-collapse: collapse; width: 100%; margin: 0.8em 0; font-size: 9pt; }
+th, td { border: 1px solid #999; padding: 3px 5px; vertical-align: top; }
+th { background: #eee; }
+img { max-width: 100%; height: auto; display: block; margin: 0.6em auto; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 9pt; }
+a { color: #163a5f; word-break: break-all; }
+</style>
+</head>
+<body>
+<h1>Comparison of modern machine learning models for biological age estimation from blood DNA methylation</h1>
+<p><strong>Author:</strong> Rodion Farulev</p>
+<p><strong>Conduct of the study:</strong> The calculations, analysis and text were prepared by an AI assistant at the request of Rodion Farulev, using public NCBI GEO data. This manuscript is an open preprint. It has not been peer reviewed.</p>
+<p><strong>Date:</strong> 28 December 2026</p>
+<p><strong>Data:</strong> GSE40279 (Hannum et al., 2013; n = 656, training cohort) and GSE87571 (Johansson et al., 2013; n = 729, independent external validation)</p>
+<p><strong>Related study:</strong> Combining principal component analysis and the Klemera-Doubal method for DNA methylation estimates of biological age (Rodion Farulev, 2026). Code and results of that study: https://github.com/farulev/pca-klemera-doubal-biological-age</p>
+<p><strong>License:</strong> CC BY 4.0</p>
+<h2>Abstract</h2>
+<p>This report compares modern machine learning models for predicting chronological age from Illumina HumanMethylation450 blood DNA methylation with the combination of principal component analysis and the Klemera-Doubal method (PCA + KDM) studied previously. All models except the published Horvath 2013 clock and the published deep neural network AltumAge were trained on GSE40279 (n = 656) and evaluated on the independent cohort GSE87571 (n = 729, whole blood). Accuracy was measured as the mean absolute error (MAE) of chronological age, in years.</p>
+<p>The modern models did not outperform simple linear regression for chronological-age accuracy. The best result was obtained by a linear ElasticNet on 1000 CpG sites selected by association with age in the training cohort: MAE = 3.20 years. A small neural network (ensemble of 3 multilayer perceptrons on 5000 CpGs) reached 3.87 years, the published deep neural network AltumAge 4.71 years, and gradient boosting (LightGBM, XGBoost) 5.50 to 5.85 years. All of these were more accurate for chronological age than PCA + KDM BA_E (7.04 years with K = 50 components after EpiDISH RPC cell adjustment), but this advantage comes from the direct use of CpG sites rather than from neural networks: linear models on CpGs are also more accurate than PCA models.</p>
+<p>PCA is therefore not useful mainly for chronological-age accuracy. Its strength, shown in the related study, is robustness to technical noise: a replicate spread of about 0.18 years at noise sigma = 0.02, compared with 0.58 years for the best neural network, 0.87 years for CpG ElasticNet and 2.92 years for AltumAge. The datasets contain no mortality follow-up, so the relationship of these estimates to biological aging itself was not tested.</p>
+<p>Caveat: CpG selection by association with age and model choice were made with reference to the same external cohort, so the value of 3.20 years may be slightly optimistic. A strict comparison requires selecting settings on the training cohort only, or a third independent cohort.</p>
+<p><strong>Keywords:</strong> biological age, DNA methylation, machine learning, neural networks, AltumAge, gradient boosting, ElasticNet, principal component analysis, Klemera-Doubal method, technical noise</p>
+<h2>1. Introduction</h2>
+<p>Deep neural networks and gradient boosting are increasingly proposed for epigenetic age estimation. AltumAge, a deep neural network trained on 142 methylation datasets, was reported to outperform linear clocks across several tissues (de Lima Camillo et al., 2022). A previous study by the author examined whether principal component analysis of blood DNA methylation can be combined with the Klemera-Doubal method. That study found that PCA + KDM in the BA_E form is well calibrated and very stable under simulated technical noise, but less accurate for chronological age than clocks built directly on CpG sites.</p>
+<p>This report asks whether modern machine learning models close that accuracy gap, and how they compare with PCA + KDM in robustness to technical noise. It uses the same cohorts, the same independent test set and the same noise protocol as the related study, so that the results can be compared directly.</p>
+<h2>2. Methods</h2>
+<h3>2.1 Cohorts</h3>
+<ul>
+<li>Training: GSE40279 (Hannum et al., 2013), whole blood, n = 656, ages 19-101.</li>
+<li>Independent test: GSE87571 (Johansson et al., 2013), whole blood, n = 729, ages 14-94.</li>
+</ul>
+<h3>2.2 Models</h3>
+<p>The comparison includes:</p>
+<ul>
+<li>linear controls: ElasticNetCV and RidgeCV on 1000 or 5000 CpG sites selected by association with age in the training cohort, and the CpG ElasticNet from the related study;</li>
+<li>neural networks: a small multilayer perceptron (MLP), used as an ensemble of 3 networks, on 1000 or 5000 CpGs selected by association with age, and the published AltumAge model on 20318 CpGs;</li>
+<li>gradient boosting: LightGBM and XGBoost on 1000 or 5000 CpGs selected by association with age, and LightGBM on 5000 or 50000 CpGs selected by variance;</li>
+<li>the published Horvath 2013 clock;</li>
+<li>PCA + KDM BA_E with K = 50 components after EpiDISH RPC cell-composition adjustment, and with K = 30 components without adjustment, from the related study.</li>
+</ul>
+<h3>2.3 Metrics</h3>
+<p>The main metric is the mean absolute error (MAE) of predicted chronological age on GSE87571, in years. Where the predictions were saved, the Pearson correlation (r), the calibration slope of predicted age on chronological age, and the mean bias (shift, in years) were also computed.</p>
+<h3>2.4 Technical noise</h3>
+<p>The protocol is the same as in the related study: Gaussian noise is added to the beta values of GSE87571, values are clipped to [0, 1], with 15 repeats, on every third sample. The spread is the mean over samples of the standard deviation of the prediction across repeats, in years. Noise robustness was evaluated at sigma = 0.02 and sigma = 0.05. It was not evaluated for LightGBM and XGBoost.</p>
+<h2>3. Results</h2>
+<h3>3.1 Comparison on the independent cohort GSE87571</h3>
+<p><strong>Table 1.</strong> Models evaluated on the independent cohort GSE87571 (n = 729). All models except Horvath 2013 and AltumAge were trained on GSE40279 (n = 656).</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Type</th>
+<th style="text-align: right;">MAE, years</th>
+<th style="text-align: right;">r</th>
+<th style="text-align: right;">Slope</th>
+<th style="text-align: right;">Shift, years</th>
+<th style="text-align: right;">Spread at noise 0.02, years</th>
+<th style="text-align: right;">Spread at noise 0.05, years</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ElasticNetCV, 1000 CpGs selected by association with age</td>
+<td>linear, control</td>
+<td style="text-align: right;">3.20</td>
+<td style="text-align: right;">0.982</td>
+<td style="text-align: right;">0.989</td>
+<td style="text-align: right;">+0.42</td>
+<td style="text-align: right;">0.89</td>
+<td style="text-align: right;">2.21</td>
+</tr>
+<tr>
+<td>RidgeCV, 1000 CpGs selected by association with age</td>
+<td>linear, control</td>
+<td style="text-align: right;">3.30</td>
+<td style="text-align: right;">0.981</td>
+<td style="text-align: right;">0.965</td>
+<td style="text-align: right;">+0.54</td>
+<td style="text-align: right;">0.76</td>
+<td style="text-align: right;">1.89</td>
+</tr>
+<tr>
+<td>CpG ElasticNet (related study)</td>
+<td>linear</td>
+<td style="text-align: right;">3.44</td>
+<td style="text-align: right;">0.982</td>
+<td style="text-align: right;">0.974</td>
+<td style="text-align: right;">+1.63</td>
+<td style="text-align: right;">0.87</td>
+<td style="text-align: right;">2.22</td>
+</tr>
+<tr>
+<td>MLP, ensemble of 3 networks, 5000 CpGs</td>
+<td>neural network</td>
+<td style="text-align: right;">3.87</td>
+<td style="text-align: right;">0.984</td>
+<td style="text-align: right;">0.919</td>
+<td style="text-align: right;">+2.63</td>
+<td style="text-align: right;">0.58</td>
+<td style="text-align: right;">1.46</td>
+</tr>
+<tr>
+<td>Horvath 2013</td>
+<td>linear, published</td>
+<td style="text-align: right;">3.90</td>
+<td style="text-align: right;">0.971</td>
+<td style="text-align: right;">0.979</td>
+<td style="text-align: right;">+0.33</td>
+<td style="text-align: right;">3.16</td>
+<td style="text-align: right;">7.32</td>
+</tr>
+<tr>
+<td>MLP, ensemble of 3 networks, 1000 CpGs</td>
+<td>neural network</td>
+<td style="text-align: right;">4.23</td>
+<td style="text-align: right;">0.981</td>
+<td style="text-align: right;">0.861</td>
+<td style="text-align: right;">+2.00</td>
+<td style="text-align: right;">0.86</td>
+<td style="text-align: right;">2.12</td>
+</tr>
+<tr>
+<td>AltumAge, 20318 CpGs</td>
+<td>deep neural network</td>
+<td style="text-align: right;">4.71</td>
+<td style="text-align: right;">0.971</td>
+<td style="text-align: right;">0.813</td>
+<td style="text-align: right;">+0.91</td>
+<td style="text-align: right;">2.92</td>
+<td style="text-align: right;">6.15</td>
+</tr>
+<tr>
+<td>RidgeCV, 5000 CpGs selected by association with age</td>
+<td>linear, control</td>
+<td style="text-align: right;">4.72</td>
+<td style="text-align: right;">0.982</td>
+<td style="text-align: right;">0.964</td>
+<td style="text-align: right;">+4.14</td>
+<td style="text-align: right;">0.74</td>
+<td style="text-align: right;">1.82</td>
+</tr>
+<tr>
+<td>LightGBM, 5000 CpGs selected by association with age</td>
+<td>boosting</td>
+<td style="text-align: right;">5.50</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0.778</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>LightGBM, 50000 CpGs selected by variance</td>
+<td>boosting</td>
+<td style="text-align: right;">5.67</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>XGBoost, 1000 CpGs selected by association with age</td>
+<td>boosting</td>
+<td style="text-align: right;">5.75</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>XGBoost, 5000 CpGs selected by association with age</td>
+<td>boosting</td>
+<td style="text-align: right;">5.76</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>LightGBM, 1000 CpGs selected by association with age</td>
+<td>boosting</td>
+<td style="text-align: right;">5.85</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0.754</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>PCA + KDM BA_E, 50 components, EpiDISH RPC adjustment</td>
+<td>PCA + KDM</td>
+<td style="text-align: right;">7.04</td>
+<td style="text-align: right;">0.913</td>
+<td style="text-align: right;">0.902</td>
+<td style="text-align: right;">+2.80</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>LightGBM, 5000 CpGs selected by variance</td>
+<td>boosting</td>
+<td style="text-align: right;">9.73</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>PCA + KDM BA_E, 30 components, no adjustment</td>
+<td>PCA + KDM</td>
+<td style="text-align: right;">8.50</td>
+<td style="text-align: right;">0.938</td>
+<td style="text-align: right;">0.734</td>
+<td style="text-align: right;">+6.17</td>
+<td style="text-align: right;">0.18</td>
+<td style="text-align: right;">0.45</td>
+</tr>
+</tbody>
+</table>
+<p>Empty cells: the predictions of these runs were not saved, so the other metrics were not recomputed. Noise robustness was not tested for LightGBM and XGBoost.</p>
+<p>The linear controls gave the lowest errors (ElasticNetCV 3.20 years, RidgeCV 3.30 years on 1000 CpGs). The small neural network ensembles reached 3.87 and 4.23 years, close to Horvath 2013 (3.90 years). AltumAge reached 4.71 years, and the gradient boosting models 5.50 to 9.73 years. The neural network ensembles had high correlations (0.981-0.984) but calibration slopes below 1 (0.861-0.919) and positive shifts of 2.00-2.63 years.</p>
+<h3>3.2 AltumAge and overlap of training data</h3>
+<p>AltumAge (de Lima Camillo et al., npj Aging, 2022) was trained on 142 datasets. According to the article and the authors' code, each dataset was split 60/40, and the final model was trained on the 60% part of all datasets. The authors' summary of results includes E-GEOD-40279 (test part, 263 samples, about 40% of 656). Therefore about 60% of GSE40279 took part in training AltumAge. On the whole of GSE40279, AltumAge has an error of 3.47 years, but this figure is not an independent validation.</p>
+<p>GSE87571 is not in the list of 142 AltumAge datasets, so the MAE of 4.71 years on GSE87571 is an independent estimate.</p>
+<h3>3.3 Robustness to technical noise</h3>
+<p>AltumAge is about as sensitive to noise as the Horvath clock (2.92 vs 3.16 years at noise 0.02; 6.15 vs 7.32 years at noise 0.05). The small neural network on 5000 CpGs is more robust than CpG ElasticNet (0.58 vs 0.87 years at noise 0.02), but the PCA models are still the most robust of all (about 0.18 years at noise 0.02 and 0.45 years at noise 0.05 for PCA + KDM BA_E, K = 30, unadjusted).</p>
+<h2>4. Incomplete runs</h2>
+<p>The bench3 run (LightGBM on 1000, 5000 and 20000 CpGs selected by association with age, then MLP) was stopped because LightGBM on 20000 CpGs ran for more than 9 minutes without a result. Its saved results are: LightGBM 1000 CpGs MAE 5.85, 5000 CpGs MAE 5.50. LightGBM on 20000 CpGs and the MLP from bench3 were not obtained; a separate small neural network was trained instead. The control ElasticNetCV on 5000 CpGs was also stopped because of long computation.</p>
+<h2>5. Discussion and conclusion</h2>
+<p>Modern models showed no advantage over simple linear regression in chronological-age accuracy. The best result was given by linear ElasticNet on 1000 CpGs selected by association with age in the training cohort: 3.20 years. The small neural network gave 3.87 years, the published deep neural network AltumAge 4.71 years, and gradient boosting 5.5-5.9 years. All of them are better than PCA + KDM (7.04 years) in chronological-age error, but this advantage is given not by neural networks but by the direct use of CpGs: linear models on CpGs are also more accurate than PCA.</p>
+<p>PCA is therefore not needed for chronological-age accuracy. Its strength, shown in the related study, is robustness to technical noise: a spread of about 0.18 years versus 0.58 years for the best neural network, 0.87 years for CpG ElasticNet and 2.92 years for AltumAge. These datasets contain no mortality data, so the relationship of the estimates to true biological aging was not tested here.</p>
+<p>Caveat: CpG selection by association with age and model choice were made with reference to this same external cohort, so 3.20 years may be a slightly optimistic estimate. A strict comparison requires selecting settings only on the training cohort or a third independent cohort.</p>
+<h2>Data availability</h2>
+<p>The methylation cohorts are public in NCBI GEO: GSE40279 and GSE87571. The comparison table and saved model results are provided as supplementary files with this report. Code and results of the related PCA + KDM study are available at https://github.com/farulev/pca-klemera-doubal-biological-age.</p>
+<h2>AI disclosure</h2>
+<p>The study was carried out by an AI assistant at the request of Rodion Farulev. The AI assistant performed the calculations, the analysis and the writing. No coauthors are listed.</p>
+<h2>References</h2>
+<ol>
+<li>de Lima Camillo, L. P., Lapierre, L. R., and Singh, R. (2022). A pan-tissue DNA-methylation epigenetic clock based on deep learning. npj Aging, 8, 4. https://doi.org/10.1038/s41514-022-00085-y</li>
+<li>Horvath, S. (2013). DNA methylation age of human tissues and cell types. Genome Biology, 14(10), R115. https://doi.org/10.1186/gb-2013-14-10-r115</li>
+<li>Hannum, G., Guinney, J., Zhao, L., Zhang, L., Hughes, G., Sadda, S., and others (2013). Genome-wide methylation profiles reveal quantitative views of human aging rates. Molecular Cell, 49(2), 359-367. https://doi.org/10.1016/j.molcel.2012.10.016</li>
+<li>Johansson, A., Enroth, S., and Gyllensten, U. (2013). Continuous aging of the human DNA methylome throughout the human lifespan. PLoS ONE, 8(6), e67378. https://doi.org/10.1371/journal.pone.0067378</li>
+<li>Klemera, P., and Doubal, S. (2006). A new approach to the concept and computation of biological age. Mechanisms of Ageing and Development, 127(3), 240-248. https://doi.org/10.1016/j.mad.2005.10.004</li>
+<li>Higgins-Chen, A. T., Thrush, K. L., Wang, Y., Minteer, C. J., Kuo, P. L., Wang, M., Niimi, P., Sturm, G., and others (2022). A computational solution for bolstering reliability of epigenetic clocks: implications for clinical trials and longitudinal tracking. Nature Aging, 2(7), 644-661. https://doi.org/10.1038/s43587-022-00248-2</li>
+<li>Teschendorff, A. E., Breeze, C. E., Zheng, S. C., and Beck, S. (2017). A comparison of reference-based algorithms for correcting cell-type heterogeneity in Epigenome-Wide Association Studies (EpiDISH). BMC Bioinformatics, 18, 105. https://doi.org/10.1186/s12859-017-1511-5</li>
+<li>Farulev, R. (2026). Combining principal component analysis and the Klemera-Doubal method for DNA methylation estimates of biological age. Open preprint. https://github.com/farulev/pca-klemera-doubal-biological-age</li>
+</ol>
+</body>
+</html>

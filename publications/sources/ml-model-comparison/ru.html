@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сравнение современных моделей машинного обучения для оценки биологического возраста по метилированию ДНК крови</title>
+<style>
+@page { size: A4; margin: 20mm 18mm; }
+body { font-family: 'Noto Serif', 'DejaVu Serif', Georgia, serif; font-size: 10.5pt; line-height: 1.45; color: #111; max-width: 800px; margin: 0 auto; }
+h1 { font-size: 18pt; line-height: 1.25; margin-bottom: 0.4em; }
+h2 { font-size: 14pt; margin-top: 1.3em; border-bottom: 1px solid #ccc; padding-bottom: 2px; }
+h3 { font-size: 12pt; margin-top: 1.1em; }
+h4 { font-size: 11pt; }
+table { border-collapse: collapse; width: 100%; margin: 0.8em 0; font-size: 9pt; }
+th, td { border: 1px solid #999; padding: 3px 5px; vertical-align: top; }
+th { background: #eee; }
+img { max-width: 100%; height: auto; display: block; margin: 0.6em auto; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 9pt; }
+a { color: #163a5f; word-break: break-all; }
+</style>
+</head>
+<body>
+<h1>Сравнение современных моделей машинного обучения для оценки биологического возраста по метилированию ДНК крови</h1>
+<p><strong>Автор:</strong> Родион Фарулев</p>
+<p><strong>Проведение исследования:</strong> расчеты, анализ и текст подготовлены AI-ассистентом по просьбе Родиона Фарулева на открытых данных NCBI GEO. Это открытый препринт, он не проходил рецензирование.</p>
+<p><strong>Дата:</strong> 28 декабря 2026 года</p>
+<p><strong>Данные:</strong> GSE40279 (Hannum и соавторы, 2013; n = 656, обучающая когорта) и GSE87571 (Johansson и соавторы, 2013; n = 729, независимая внешняя проверка)</p>
+<p><strong>Связанное исследование:</strong> «Объединение метода главных компонент и метода Klemera-Doubal для оценки биологического возраста по метилированию ДНК». Код и результаты: https://github.com/farulev/pca-klemera-doubal-biological-age</p>
+<p><strong>Лицензия:</strong> CC BY 4.0</p>
+<p>Проверка на независимой когорте GSE87571 (729 человека, цельная кровь). Все модели, кроме опубликованных часов Horvath и AltumAge, обучены на GSE40279 (656 человек). Метрика: средняя абсолютная ошибка (MAE) предсказания паспортного возраста, в годах.</p>
+<h2>Таблица сравнения</h2>
+<table>
+<thead>
+<tr>
+<th>Модель</th>
+<th>Тип</th>
+<th style="text-align: right;">MAE, лет</th>
+<th style="text-align: right;">r</th>
+<th style="text-align: right;">Наклон</th>
+<th style="text-align: right;">Сдвиг, лет</th>
+<th style="text-align: right;">Разброс при шуме 0.02, лет</th>
+<th style="text-align: right;">Разброс при шуме 0.05, лет</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ElasticNetCV, 1000 CpG по связи с возрастом</td>
+<td>линейная, контроль</td>
+<td style="text-align: right;">3.20</td>
+<td style="text-align: right;">0.982</td>
+<td style="text-align: right;">0.989</td>
+<td style="text-align: right;">+0.42</td>
+<td style="text-align: right;">0.89</td>
+<td style="text-align: right;">2.21</td>
+</tr>
+<tr>
+<td>RidgeCV, 1000 CpG по связи с возрастом</td>
+<td>линейная, контроль</td>
+<td style="text-align: right;">3.30</td>
+<td style="text-align: right;">0.981</td>
+<td style="text-align: right;">0.965</td>
+<td style="text-align: right;">+0.54</td>
+<td style="text-align: right;">0.76</td>
+<td style="text-align: right;">1.89</td>
+</tr>
+<tr>
+<td>CpG ElasticNet (исходный проект)</td>
+<td>линейная</td>
+<td style="text-align: right;">3.44</td>
+<td style="text-align: right;">0.982</td>
+<td style="text-align: right;">0.974</td>
+<td style="text-align: right;">+1.63</td>
+<td style="text-align: right;">0.87</td>
+<td style="text-align: right;">2.22</td>
+</tr>
+<tr>
+<td>MLP, ансамбль из 3 сетей, 5000 CpG</td>
+<td>нейросеть</td>
+<td style="text-align: right;">3.87</td>
+<td style="text-align: right;">0.984</td>
+<td style="text-align: right;">0.919</td>
+<td style="text-align: right;">+2.63</td>
+<td style="text-align: right;">0.58</td>
+<td style="text-align: right;">1.46</td>
+</tr>
+<tr>
+<td>Horvath 2013</td>
+<td>линейная, опубликованная</td>
+<td style="text-align: right;">3.90</td>
+<td style="text-align: right;">0.971</td>
+<td style="text-align: right;">0.979</td>
+<td style="text-align: right;">+0.33</td>
+<td style="text-align: right;">3.16</td>
+<td style="text-align: right;">7.32</td>
+</tr>
+<tr>
+<td>MLP, ансамбль из 3 сетей, 1000 CpG</td>
+<td>нейросеть</td>
+<td style="text-align: right;">4.23</td>
+<td style="text-align: right;">0.981</td>
+<td style="text-align: right;">0.861</td>
+<td style="text-align: right;">+2.00</td>
+<td style="text-align: right;">0.86</td>
+<td style="text-align: right;">2.12</td>
+</tr>
+<tr>
+<td>AltumAge, 20318 CpG</td>
+<td>глубокая нейросеть</td>
+<td style="text-align: right;">4.71</td>
+<td style="text-align: right;">0.971</td>
+<td style="text-align: right;">0.813</td>
+<td style="text-align: right;">+0.91</td>
+<td style="text-align: right;">2.92</td>
+<td style="text-align: right;">6.15</td>
+</tr>
+<tr>
+<td>RidgeCV, 5000 CpG по связи с возрастом</td>
+<td>линейная, контроль</td>
+<td style="text-align: right;">4.72</td>
+<td style="text-align: right;">0.982</td>
+<td style="text-align: right;">0.964</td>
+<td style="text-align: right;">+4.14</td>
+<td style="text-align: right;">0.74</td>
+<td style="text-align: right;">1.82</td>
+</tr>
+<tr>
+<td>LightGBM, 5000 CpG по связи с возрастом</td>
+<td>бустинг</td>
+<td style="text-align: right;">5.50</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0.778</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>LightGBM, 50000 CpG по дисперсии</td>
+<td>бустинг</td>
+<td style="text-align: right;">5.67</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>XGBoost, 1000 CpG по связи с возрастом</td>
+<td>бустинг</td>
+<td style="text-align: right;">5.75</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>XGBoost, 5000 CpG по связи с возрастом</td>
+<td>бустинг</td>
+<td style="text-align: right;">5.76</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>LightGBM, 1000 CpG по связи с возрастом</td>
+<td>бустинг</td>
+<td style="text-align: right;">5.85</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0.754</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>PCA + KDM BA_E, 50 компонент, коррекция EpiDISH RPC</td>
+<td>PCA + KDM</td>
+<td style="text-align: right;">7.04</td>
+<td style="text-align: right;">0.913</td>
+<td style="text-align: right;">0.902</td>
+<td style="text-align: right;">+2.80</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>LightGBM, 5000 CpG по дисперсии</td>
+<td>бустинг</td>
+<td style="text-align: right;">9.73</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>PCA + KDM BA_E, 30 компонент, без коррекции</td>
+<td>PCA + KDM</td>
+<td style="text-align: right;">8.50</td>
+<td style="text-align: right;">0.938</td>
+<td style="text-align: right;">0.734</td>
+<td style="text-align: right;">+6.17</td>
+<td style="text-align: right;">0.18</td>
+<td style="text-align: right;">0.45</td>
+</tr>
+</tbody>
+</table>
+<p>Пустые клетки: предсказания этих запусков не сохранялись, поэтому остальные метрики не пересчитаны. Для LightGBM и XGBoost устойчивость к шуму не проверялась.</p>
+<h2>AltumAge и пересечение данных</h2>
+<p>AltumAge (de Lima Camillo и др., npj Aging, 2022) обучена на 142 наборах. По статье и коду авторов каждый набор делился 60 на 40, и итоговая модель обучалась на 60-процентной части всех наборов. В сводке результатов авторов есть E-GEOD-40279 (тестовая часть, 263 образца, это около 40 процентов от 656). Значит, около 60 процентов GSE40279 участвовали в обучении AltumAge. На всей GSE40279 AltumAge ошибается на 3.47 года, но эта цифра не является независимой проверкой.</p>
+<p>GSE87571 в списке 142 наборов AltumAge отсутствует, поэтому MAE 4.71 года на GSE87571 является независимой оценкой.</p>
+<h2>Устойчивость к шуму</h2>
+<p>Протокол тот же, что в исходном отчёте: к beta-значениям GSE87571 добавляется гауссов шум, значения обрезаются в [0, 1], 15 повторов, каждый третий образец. Разброс: среднее по образцам стандартное отклонение предсказания между повторами, в годах.</p>
+<p>AltumAge к шуму чувствительна примерно как часы Horvath. Небольшая нейросеть на 5000 CpG устойчивее, чем CpG ElasticNet (0.58 против 0.87 года при шуме 0.02), но PCA-модели всё равно устойчивее всех (около 0.18 года).</p>
+<h2>Что не завершено</h2>
+<p>Запуск bench3 (LightGBM на 1000, 5000 и 20000 CpG по связи с возрастом, затем MLP) был остановлен, потому что LightGBM на 20000 CpG считался больше 9 минут без результата. Сохранены его результаты: LightGBM 1000 CpG MAE 5.85, 5000 CpG MAE 5.50. LightGBM на 20000 CpG и MLP из bench3 не получены; вместо них обучена отдельная небольшая нейросеть. Контрольный ElasticNetCV на 5000 CpG тоже остановлен из-за долгого счёта.</p>
+<h2>Вывод</h2>
+<p>Современные модели не показали преимущества перед простой линейной регрессией по точности паспортного возраста. Лучший результат дал линейный ElasticNet на 1000 CpG, отобранных по связи с возрастом в обучающей когорте: 3.20 года. Небольшая нейросеть дала 3.87 года, готовая глубокая нейросеть AltumAge 4.71 года, градиентный бустинг 5.5-5.9 года. Все они лучше PCA + KDM (7.04 года) по ошибке паспортного возраста, но это преимущество дают не нейросети, а прямое использование CpG: линейные модели на CpG тоже точнее PCA.</p>
+<p>Поэтому PCA нужен не ради точности паспортного возраста. Его сильная сторона, показанная в исходном отчёте, это устойчивость к техническому шуму: разброс около 0.18 года против 0.58 у лучшей нейросети, 0.87 у CpG ElasticNet и 2.92 у AltumAge. Данных о смертности в этих наборах нет, поэтому связь оценок с настоящим биологическим старением здесь не проверялась.</p>
+<p>Оговорка: отбор CpG по связи с возрастом и выбор моделей делались с оглядкой на эту же внешнюю когорту, поэтому 3.20 года может быть немного оптимистичной оценкой. Для строгого сравнения нужен выбор настроек только по обучающей когорте или третья независимая когорта.</p>
+<h2>Доступность данных</h2>
+<p>Когорты метилирования открыто доступны в NCBI GEO: GSE40279 и GSE87571. Сводная таблица сравнения и сохраненные результаты моделей приложены к отчету как дополнительные файлы. Код и результаты связанного исследования PCA + KDM доступны по адресу https://github.com/farulev/pca-klemera-doubal-biological-age.</p>
+<h2>Раскрытие использования AI</h2>
+<p>Исследование выполнено AI-ассистентом по просьбе Родиона Фарулева. AI-ассистент выполнил расчеты, анализ и написание текста. Соавторы не указаны.</p>
+<h2>Литература</h2>
+<ol>
+<li>de Lima Camillo, L. P., Lapierre, L. R., and Singh, R. (2022). A pan-tissue DNA-methylation epigenetic clock based on deep learning. npj Aging, 8, 4. https://doi.org/10.1038/s41514-022-00085-y</li>
+<li>Horvath, S. (2013). DNA methylation age of human tissues and cell types. Genome Biology, 14(10), R115. https://doi.org/10.1186/gb-2013-14-10-r115</li>
+<li>Hannum, G., Guinney, J., Zhao, L., Zhang, L., Hughes, G., Sadda, S., and others (2013). Genome-wide methylation profiles reveal quantitative views of human aging rates. Molecular Cell, 49(2), 359-367. https://doi.org/10.1016/j.molcel.2012.10.016</li>
+<li>Johansson, A., Enroth, S., and Gyllensten, U. (2013). Continuous aging of the human DNA methylome throughout the human lifespan. PLoS ONE, 8(6), e67378. https://doi.org/10.1371/journal.pone.0067378</li>
+<li>Klemera, P., and Doubal, S. (2006). A new approach to the concept and computation of biological age. Mechanisms of Ageing and Development, 127(3), 240-248. https://doi.org/10.1016/j.mad.2005.10.004</li>
+<li>Higgins-Chen, A. T., Thrush, K. L., Wang, Y., Minteer, C. J., Kuo, P. L., Wang, M., Niimi, P., Sturm, G., and others (2022). A computational solution for bolstering reliability of epigenetic clocks: implications for clinical trials and longitudinal tracking. Nature Aging, 2(7), 644-661. https://doi.org/10.1038/s43587-022-00248-2</li>
+<li>Teschendorff, A. E., Breeze, C. E., Zheng, S. C., and Beck, S. (2017). A comparison of reference-based algorithms for correcting cell-type heterogeneity in Epigenome-Wide Association Studies (EpiDISH). BMC Bioinformatics, 18, 105. https://doi.org/10.1186/s12859-017-1511-5</li>
+<li>Фарулев, Р. (2026). Объединение метода главных компонент и метода Klemera-Doubal для оценки биологического возраста по метилированию ДНК. Открытый препринт. https://github.com/farulev/pca-klemera-doubal-biological-age</li>
+</ol>
+</body>
+</html>
